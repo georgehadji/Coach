@@ -9,7 +9,7 @@ const title = Astro.props.title ?? t.title;
 // Inputs get no name, so no personal data ends up in the URL.
 const named = (n: string) => (site.demo ? undefined : n);
 ---
-<form class="nl" method={site.demo ? 'get' : 'post'} action={site.demo ? routes.check[lang] : '/api/subscribe'}>
+<form class="nl" method={site.demo ? 'get' : 'post'} action={site.demo ? routes.check[lang] : '/api/subscribe'} data-done={routes.check[lang]} data-errors={JSON.stringify(t.errors)}>
   <h2 class="nl-title">{title}</h2>
   <div class="fields">
     <label>
@@ -28,18 +28,45 @@ const named = (n: string) => (site.demo ? undefined : n);
     <span>{t.consent} <a href={routes.privacy[lang]}>{t.privacy}</a></span>
   </label>
   <button class="btn" type="submit" data-sending={t.sending}>{t.submit}</button>
+  <p class="nl-error" role="alert" hidden></p>
 </form>
 
 <script>
-  // Status feedback: show that the submit is in progress and block double submits.
-  document.querySelectorAll<HTMLFormElement>('form.nl').forEach((form) =>
-    form.addEventListener('submit', () => {
-      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  // Show that the submit is in progress and block double submits. A real signup is sent with fetch,
+  // so a failure appears under the button and the typed values stay; without script the form posts as usual.
+  for (const form of document.querySelectorAll<HTMLFormElement>('form.nl')) {
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const error = form.querySelector<HTMLElement>('.nl-error')!;
+    const label = btn.textContent;
+    const reset = () => {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      btn.textContent = label;
+    };
+    // Back from the next page restores this page from cache with the button still busy.
+    addEventListener('pageshow', (e) => e.persisted && reset());
+
+    form.addEventListener('submit', async (e) => {
       btn.setAttribute('aria-busy', 'true');
       btn.disabled = true;
       btn.textContent = btn.dataset.sending!;
-    }),
-  );
+      error.hidden = true;
+      if (form.method !== 'post') return; // demo: the browser opens the next page itself
+
+      e.preventDefault();
+      const messages = JSON.parse(form.dataset.errors!);
+      let status = 0;
+      try {
+        // the server answers a good signup with a redirect; manual mode reports it without following it
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), redirect: 'manual' });
+        if (res.type === 'opaqueredirect' || res.ok) return void location.assign(form.dataset.done!);
+        status = res.status;
+      } catch {}
+      error.textContent = messages[status] ?? messages.other;
+      error.hidden = false;
+      reset();
+    });
+  }
 </script>
 
 <style>
@@ -60,5 +87,6 @@ const named = (n: string) => (site.demo ? undefined : n);
   .consent a { color: var(--ink); }
   .hp { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
   .btn { justify-self: start; }
+  .nl-error { margin: 0; color: var(--danger); font-weight: 600; }
   @media (width > 600px) { .fields { grid-template-columns: 1fr 1fr; } }
 </style>

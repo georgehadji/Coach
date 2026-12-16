@@ -42,6 +42,13 @@ const el = {
     privacy: 'Πολιτική απορρήτου',
     submit: 'Στείλε μου τον οδηγό',
     sending: 'Αποστολή…',
+    // shown under the button when the signup fails; keyed by the server's status code
+    errors: {
+      400: 'Έλεγξε το email σου και τη συγκατάθεση, και δοκίμασε ξανά.',
+      429: 'Έγιναν πολλές προσπάθειες. Δοκίμασε ξανά σε ένα λεπτό.',
+      503: 'Η εγγραφή δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκίμασε αργότερα ή στείλε μου email.',
+      other: 'Κάτι πήγε στραβά. Δοκίμασε ξανά σε λίγο ή στείλε μου email.',
+    },
   },
   home: {
     title: 'Αρχική',
@@ -207,6 +214,12 @@ const en: typeof el = {
     privacy: 'Privacy policy',
     submit: 'Send me the guide',
     sending: 'Sending…',
+    errors: {
+      400: 'Check your email and the consent box, then try again.',
+      429: 'Too many attempts. Please try again in a minute.',
+      503: 'Signup is not available right now. Please try later or email me.',
+      other: 'Something went wrong. Please try again shortly or email me.',
+    },
   },
   home: {
     title: 'Home',
