@@ -23,7 +23,7 @@ const pkgs = packagesFor(lang);
           <ul class="inc">
             {k.includes.map((i) => <li>{i}</li>)}
           </ul>
-          <a class="btn" href={k.stripeLink || routes.contact[lang]}>{k.stripeLink ? p.buy : t.cta}</a>
+          <a class="btn btn-cta" href={k.stripeLink || routes.contact[lang]}>{k.stripeLink ? p.buy : t.cta}</a>
         </li>
       ))}
     </ul>
