@@ -1,7 +1,13 @@
 ---
+// Contact, as a split stage: each chapter pairs a picture that holds still on the left with the
+// content scrolling on the right. The twenty minutes of the intro call are printed as an itinerary slip,
+// and the close sets the email address as display type, with the time in Athens beside it.
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
 import call from '../assets/places/call.jpg';
+import room from '../assets/places/room.jpg';
+import phone from '../assets/places/phone.jpg';
+import terrace from '../assets/places/terrace.jpg';
 import { site } from '../config';
 import { copy, routes, type Lang } from '../i18n';
 interface Props { lang: Lang }
@@ -9,41 +15,102 @@ const { lang } = Astro.props;
 const c = copy[lang].contact;
 const h = copy[lang].home;
 const calLink = site.calLink;
-const channels = [
-  [c.channels.email, site.email, `mailto:${site.email}`],
-  [c.channels.phone, site.phone, `tel:${site.phone.replace(/\s/g, '')}`],
-  [c.channels.whatsapp, c.channels.whatsappText, `https://wa.me/${site.whatsapp}`],
-];
+const tel = `tel:${site.phone.replace(/\s/g, '')}`;
+const total = c.slip.flatMap((g) => g.rows).reduce((n, [, m]) => n + (m as number), 0);
+const [user, domain] = site.email.split('@');
 ---
 <Base title={c.title} description={c.description} lang={lang} page="contact">
-  <PageHead lead={c.lead} image={call} alt={h.callAlt}>{c.heading}</PageHead>
-
-  <section class="wrap contact">
-    <div id="cal" class="panel cal" data-loading={c.calLoading}>
-      <h2>{c.calTitle}</h2>
-      {site.demo
-        ? <p class="note">{c.calDemo}</p>
-        : <>
-            <p class="note">{c.calNote} <a href={routes.privacy[lang]}>{copy[lang].footer.privacy}</a></p>
-            <div class="cal-actions">
-              <button class="btn" id="load-cal" type="button" data-cal={calLink}>{c.calButton}</button>
-              <a class="link" href={`https://cal.com/${calLink}`} target="_blank" rel="noopener">{c.calOpen}</a>
-            </div>
-          </>}
+  <section class="split hero wrap">
+    <div class="stage"><Picture src={call} alt={h.callAlt} widths={[640, 960, 1400]} sizes="(max-width: 860px) 100vw, 45vw" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" /></div>
+    <div class="side hero-side">
+      <p class="lead">{c.lead}</p>
+      <h1>{c.heading}</h1>
+      <div class="actions">
+        <a class="btn btn-cta" href="#cal">{c.pick}</a>
+        <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
     </div>
+  </section>
 
-    <div>
-      <h2 class="other">{c.otherTitle}</h2>
-      <dl class="channels">
-        {channels.map(([k, v, href]) => (
-          <div><dt>{k}</dt><dd><a href={href} rel="noopener">{v}</a></dd></div>
+  <section class="split wrap" aria-labelledby="slip-title">
+    <div class="stage"><Picture src={room} alt={h.roomAlt} widths={[640, 960, 1400]} sizes="(max-width: 860px) 100vw, 45vw" formats={['avif', 'webp']} fallbackFormat="webp" /></div>
+    <div class="side">
+      <h2 id="slip-title">{c.slipTitle}</h2>
+      <p>{c.slipText}</p>
+      <div class="slip">
+        {c.slip.map((g) => (
+          <>
+            <h3>{g.when}</h3>
+            <dl>
+              {g.rows.map(([what, min]) => (
+                <div class="row"><dt>{what}</dt><dd>{min} {min === 1 ? c.minute : c.minutes}</dd></div>
+              ))}
+            </dl>
+          </>
         ))}
-      </dl>
+        <p class="result"><span>{c.slipResult}</span><span class="total">{total} {c.minutes}</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split wrap" aria-labelledby="cal-title">
+    <div class="stage"><Picture src={phone} alt={h.phoneAlt} widths={[640, 960, 1400]} sizes="(max-width: 860px) 100vw, 45vw" formats={['avif', 'webp']} fallbackFormat="webp" /></div>
+    <div class="side">
+      <div id="cal" class="cal" data-loading={c.calLoading}>
+        <h2 id="cal-title">{c.calTitle}</h2>
+        {site.demo
+          ? <p>{c.calDemo}</p>
+          : <>
+              <p>{c.calNote} <a href={routes.privacy[lang]}>{copy[lang].footer.privacy}</a></p>
+              <div class="actions">
+                <button class="btn" id="load-cal" type="button" data-cal={calLink}>{c.calButton}</button>
+                <a class="link" href={`https://cal.com/${calLink}`} target="_blank" rel="noopener">{c.calOpen}</a>
+              </div>
+            </>}
+      </div>
+    </div>
+  </section>
+
+  <section class="write" aria-labelledby="write-title">
+    <div class="wrap write-in">
+      <div class="write-top">
+        <h2 id="write-title">{c.writeTitle}</h2>
+        <Picture class="write-pic" src={terrace} alt={h.terraceAlt} widths={[320, 640]} sizes="200px" formats={['avif', 'webp']} fallbackFormat="webp" />
+      </div>
+      <a class="address" href={`mailto:${site.email}`}>{user}@<wbr />{domain}</a>
+      <div class="write-foot">
+        <p>
+          <a href={tel}>{site.phone}</a><br />
+          <a href={`https://wa.me/${site.whatsapp}`} rel="noopener">{c.channels.whatsapp}: {c.channels.whatsappText}</a><br />
+          {c.place}
+        </p>
+        {/* the time in Athens, and whether a message gets an answer today; without script the hours stay */}
+        <p class="clock" data-now={c.clockNow} data-open={c.clockOpen} data-closed={c.clockClosed} aria-live="polite">{c.hours}</p>
+      </div>
     </div>
   </section>
 </Base>
 
 <script>
+  // The clock: Athens time and whether it is inside working hours (Monday to Friday, 9:00 to 19:00).
+  const clock = document.querySelector<HTMLElement>('.clock');
+  if (clock) {
+    const lang = document.documentElement.lang || 'el';
+    const tick = () => {
+      const now = new Date();
+      const parts = Object.fromEntries(
+        new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', weekday: 'short', hour: 'numeric', hour12: false })
+          .formatToParts(now).map((p) => [p.type, p.value]),
+      );
+      const hour = Number(parts.hour);
+      const open = !['Sat', 'Sun'].includes(parts.weekday) && hour >= 9 && hour < 19;
+      const time = new Intl.DateTimeFormat(lang, { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
+      clock.textContent = `${clock.dataset.now} ${time}. ${open ? clock.dataset.open : clock.dataset.closed}`;
+    };
+    tick();
+    setInterval(tick, 30_000);
+  }
+
   // Bundled (not inline) so the Content Security Policy can hash it; the Cal link comes from the button.
   const btn = document.getElementById('load-cal');
   btn?.addEventListener('click', () => {
@@ -56,7 +123,6 @@ const channels = [
       box.setAttribute('aria-busy', 'true');
       box.innerHTML = '';
       const status = document.createElement('p');
-      status.className = 'note';
       status.setAttribute('role', 'status');
       status.textContent = box.dataset.loading;
       box.append(status);
@@ -66,17 +132,68 @@ const channels = [
 </script>
 
 <style>
-  .contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; padding-bottom: clamp(64px, 9vw, 128px); }
+  /* each chapter: the picture holds still on the left while its content scrolls on the right */
+  .split { display: grid; gap: 32px; padding-block: clamp(24px, 4vw, 48px); }
+  .stage :global(img) { display: block; width: 100%; height: 46svh; object-fit: cover; border-radius: var(--radius); }
+  .side { max-width: 46ch; display: grid; gap: 20px; align-content: start; font-size: var(--fs-body); }
+  .side h2 { font-size: var(--fs-2); }
+  .side p { margin: 0; }
+  @media (width > 860px) {
+    .split { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); column-gap: clamp(48px, 6vw, 96px); align-items: start; padding-block: clamp(48px, 6vw, 96px); }
+    .stage { position: sticky; top: calc(var(--mast-h) + 20px); }
+    .stage :global(img) { height: calc(100svh - var(--mast-h) - 40px); max-height: 820px; }
+    .side { padding-block: clamp(24px, 4vw, 64px); }
+  }
+
+  /* first chapter: the sentence, then the title at full size, then the action */
+  .hero-side { gap: 28px; max-width: none; }
+  .lead { font-size: var(--fs-lead); max-width: 34ch; }
+  h1 { font-size: clamp(2.8rem, 1rem + 4.6vw, 5.8rem); line-height: .92; letter-spacing: -.045em; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  @media (width > 860px) { .hero-side { min-height: calc(100svh - var(--mast-h) - 40px - 2 * clamp(24px, 4vw, 64px)); align-content: center; } }
+
+  /* the twenty minutes, printed as an itinerary slip with a cut bottom edge */
+  .slip {
+    margin-top: 12px; padding: 28px 28px 48px; background: var(--surface);
+    border-radius: var(--radius-m) var(--radius-m) 0 0; font-variant-numeric: tabular-nums;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), 95% 100%, 90% calc(100% - 10px), 85% 100%, 80% calc(100% - 10px), 75% 100%, 70% calc(100% - 10px), 65% 100%, 60% calc(100% - 10px), 55% 100%, 50% calc(100% - 10px), 45% 100%, 40% calc(100% - 10px), 35% 100%, 30% calc(100% - 10px), 25% 100%, 20% calc(100% - 10px), 15% 100%, 10% calc(100% - 10px), 5% 100%, 0 calc(100% - 10px));
+  }
+  .slip h3 { font: 600 var(--fs-body)/1.3 var(--text); margin: 24px 0 8px; }
+  .slip h3:first-child { margin-top: 0; }
+  .slip dl { margin: 0; }
+  .row { display: flex; align-items: baseline; gap: 10px; padding-block: 5px; }
+  .row::after { content: ''; order: 1; flex: 1; min-width: 24px; border-bottom: 3px dotted var(--ink-2); }
+  .row dt { order: 0; }
+  .row dd { order: 2; margin: 0; white-space: nowrap; }
+  .slip .result { display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 44px; margin-top: 24px; padding: 8px 14px; background: var(--ink); color: var(--wall); border-radius: var(--radius-s); font-weight: 600; }
+
+  .slip .total { white-space: nowrap; }
+
+  /* booking */
   .cal { display: grid; gap: 20px; justify-items: start; }
-  .cal :global(.note) { margin: 0; max-width: 46ch; font-size: var(--fs-body); }
-  .cal.loaded { padding: 0; min-height: 680px; display: block; overflow: auto; background: #fff; }
-  .cal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
-  .other { font-size: var(--fs-3); margin-bottom: 20px; }
-  .channels { margin: 0; display: grid; gap: 8px; }
-  .channels div { padding: 16px 24px; background: var(--surface); border-radius: var(--radius-m); }
-  dt { font-size: var(--fs-small); color: var(--ink-2); }
-  dd { margin: 4px 0 0; font: 500 var(--fs-lead)/1.3 var(--text); }
-  dd a { text-decoration: none; }
-  @media (hover: hover) { dd a:hover { color: var(--accent); } }
-  @media (width > 860px) { .contact { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  .cal.loaded { padding: 0; min-height: 680px; display: block; overflow: auto; background: #fff; border-radius: var(--radius-m); }
+
+  /* the close: the address as display type on ink-blue, phone and the Athens clock in the corners */
+  .write { background: var(--accent-2); color: var(--on-accent); margin-top: clamp(64px, 9vw, 140px); }
+  .write a { color: inherit; }
+  .write-in { min-height: 86svh; display: grid; grid-template-rows: auto 1fr auto; gap: 40px; padding-block: clamp(48px, 7vw, 96px) 40px; }
+  .write-top { display: flex; justify-content: space-between; align-items: start; gap: 24px; }
+  .write-top h2 { font: 400 var(--fs-lead)/1.4 var(--text); max-width: 26ch; }
+  .write-top :global(.write-pic) { width: clamp(96px, 16vw, 220px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-m); flex: none; }
+  .address {
+    align-self: end; font: 400 clamp(2.6rem, .6rem + 8.4vw, 8.6rem)/1 var(--display); letter-spacing: -.045em;
+    text-decoration: none; overflow-wrap: anywhere; transition: color var(--dur-fast) ease-out;
+  }
+  @media (hover: hover) { .address:hover { color: var(--ochre); } }
+  .write-foot { display: grid; gap: 20px; font-size: var(--fs-body); }
+  .write-foot p { margin: 0; }
+  @media (width > 860px) { .write-foot { grid-template-columns: 1fr 1fr; align-items: end; } .clock { justify-self: end; text-align: end; max-width: 36ch; } }
+
+  /* signature move: the title settles as the first chapter leaves */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      h1 { --tl: view(); transform-origin: 0 100%; animation: settle-title linear both; animation-timeline: var(--tl); animation-range: exit 0% exit 100%; }
+      @keyframes settle-title { to { scale: .94; } }
+    }
+  }
 </style>
