@@ -184,10 +184,10 @@ const pkgs = packagesFor(lang);
   .faq details { background: var(--surface); border-radius: 16px; padding-inline: 24px; }
   .faq summary { list-style: none; cursor: pointer; padding-block: 22px; padding-inline: 0 40px; position: relative; font-size: var(--fs-lead); font-weight: 500; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: '+'; position: absolute; inset-inline-end: 4px; inset-block-start: 50%; translate: 0 -50%; font-size: 1.6rem; font-weight: 300; color: var(--accent); transition: rotate .3s var(--ease); }
+  .faq summary::after { content: '+'; position: absolute; inset-inline-end: 4px; inset-block-start: 50%; translate: 0 -50%; font-size: 1.6rem; font-weight: 300; color: var(--accent); transition: rotate var(--dur) var(--ease); }
   .faq details[open] summary::after { rotate: 45deg; }
   @media (hover: hover) { .faq summary:hover { color: var(--accent); } }
-  .faq details::details-content { block-size: 0; overflow: clip; transition: block-size .35s var(--ease), content-visibility .35s allow-discrete; }
+  .faq details::details-content { block-size: 0; overflow: clip; transition: block-size var(--dur) var(--ease), content-visibility var(--dur) allow-discrete; }
   .faq details[open]::details-content { block-size: auto; }
   @media (prefers-reduced-motion: reduce) {
     .faq summary::after, .faq details::details-content { transition: none; }

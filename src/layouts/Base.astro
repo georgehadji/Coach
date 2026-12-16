@@ -68,14 +68,12 @@ const ld = page === 'home' && {
       <div class="mast-end">
         <a class="lang" href={routes[page][other]} hreflang={other} lang={other} aria-label={t.nav.switchTo}>{t.nav.switchShort}</a>
         <a href={routes.contact[lang]} class="btn btn-cta btn-small mast-cta">{t.cta}</a>
-        <details class="mast-menu">
-          <summary>{t.nav.menu}</summary>
-          <nav aria-label={t.nav.main}>
+        <button class="mast-menu" type="button" popovertarget="site-menu">{t.nav.menu}</button>
+        <nav id="site-menu" class="menu-panel" popover aria-label={t.nav.main}>
             <a href={routes.home[lang]} aria-current={path === routes.home[lang] ? 'page' : undefined}>{t.nav.home}</a>
             {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
-            <a href={routes.contact[lang]} class="btn btn-cta">{t.cta}</a>
-          </nav>
-        </details>
+          <a href={routes.contact[lang]} class="btn btn-cta">{t.cta}</a>
+        </nav>
       </div>
     </div>
   </header>
@@ -112,7 +110,7 @@ const ld = page === 'home' && {
         let i = 0;
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          e.target.style.setProperty('--d', `${Math.min(i++, 6) * 80}ms`);
+          e.target.style.setProperty('--d', `${Math.min(i++, 5) * 60}ms`);
           e.target.classList.add('in');
           io.unobserve(e.target);
         }
@@ -130,6 +128,12 @@ const ld = page === 'home' && {
 
 <style is:global>
   @layer reset, base, components;
+  /* pages cross-fade into each other; the bar stays put */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+  .masthead { view-transition-name: masthead; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur); }
   /* Fallbacks sized to the web fonts' metrics (measured on Greek and Latin text), so text does not jump when they load */
   @font-face { font-family: 'Commissioner Fallback'; src: local('Arial'), local('ArialMT'); size-adjust: 100.2%; ascent-override: 101.5%; descent-override: 20.6%; line-gap-override: 0%; }
   @font-face { font-family: 'Noto Serif Display Fallback'; src: local('Georgia'); size-adjust: 106.5%; ascent-override: 100.3%; descent-override: 27.5%; line-gap-override: 0%; }
@@ -161,7 +165,11 @@ const ld = page === 'home' && {
     --fs-1: clamp(2.8rem, 6.5vw, 5.6rem);
     --pad: clamp(20px, 5vw, 72px);
     --radius: 22px;
-    --ease: cubic-bezier(.2, .7, .1, 1);
+    --ease: cubic-bezier(.2, .7, .1, 1); /* entering */
+    --ease-in: cubic-bezier(.55, 0, 1, .45); /* leaving */
+    --dur-fast: 150ms; /* hover, press */
+    --dur: 300ms; /* menus, accordions */
+    --dur-slow: 600ms; /* entrances */
   }
   }
   @layer reset {
@@ -178,7 +186,7 @@ const ld = page === 'home' && {
   h3 { font: 500 var(--fs-lead)/1.3 var(--text); letter-spacing: 0; }
   p { margin: 0 0 1em; }
   p, li { text-wrap: pretty; }
-  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; transition: color var(--dur-fast), background-color var(--dur-fast), border-color var(--dur-fast), text-decoration-color var(--dur-fast); }
   ::selection { background: var(--surface-2); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   }
@@ -196,7 +204,7 @@ const ld = page === 'home' && {
   .btn {
     display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .8em 1.5em;
     background: var(--accent); color: #fff; border: 0; border-radius: 999px; cursor: pointer;
-    font: 600 var(--fs-body)/1.1 var(--text); text-decoration: none; transition: background .25s, transform .3s var(--ease), opacity .2s;
+    font: 600 var(--fs-body)/1.1 var(--text); text-decoration: none; transition: background var(--dur-fast), transform var(--dur) var(--ease), opacity var(--dur-fast);
   }
   .btn-cta { background: var(--ochre); color: var(--ink); }
   .btn-small { min-height: 40px; padding: .55em 1.1em; font-size: var(--fs-small); }
@@ -208,7 +216,7 @@ const ld = page === 'home' && {
     .link:hover { text-decoration-color: currentColor; }
   }
   /* instant feedback on press */
-  .btn:active, .mast-menu summary:active { transform: scale(.97); transition: transform 100ms ease-out; }
+  .btn:active, .mast-menu:active { transform: scale(.97); transition: transform var(--dur-fast) ease-out; }
 
   .skip { position: absolute; inset-block-start: 1rem; inset-inline-start: 1rem; z-index: 200; background: var(--wall); padding: .6rem 1rem; }
   .skip:not(:focus-visible) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; padding: 0; }
@@ -224,21 +232,21 @@ const ld = page === 'home' && {
   .mast-end { display: flex; align-items: center; gap: 12px; }
   .lang { font-size: var(--fs-small); font-weight: 600; text-decoration: none; padding: 8px 10px; border-radius: 8px; color: var(--ink-2); }
   @media (hover: hover) { .lang:hover { background: var(--surface); color: var(--ink); } }
-  .mast-menu { display: none; }
-  .mast-menu summary { list-style: none; cursor: pointer; padding: 10px 2px; font-weight: 600; font-size: var(--fs-small); }
-  .mast-menu summary::-webkit-details-marker { display: none; }
-  .mast-menu::details-content { transition: content-visibility .35s allow-discrete; }
-  .mast-menu nav {
-    position: fixed; inset: var(--mast-h) 0 auto 0; background: var(--wall); box-shadow: 0 24px 40px -24px color-mix(in oklch, var(--ink) 35%, transparent);
-    padding: 16px var(--pad) 28px; display: grid; gap: 2px;
-    opacity: 0; translate: 0 -10px; visibility: hidden;
-    transition: opacity .25s var(--ease), translate .35s var(--ease), visibility 0s .35s;
+  .mast-menu { display: none; background: none; border: 0; color: inherit; cursor: pointer; padding: 10px 2px; font: 600 var(--fs-small)/1 var(--text); }
+  /* the menu is a popover: Esc and a tap outside close it, and it sits above the page */
+  .menu-panel {
+    position: fixed; inset: var(--mast-h) 0 auto 0; width: auto; margin: 0; border: 0; color: var(--ink);
+    background: var(--wall); box-shadow: 0 24px 40px -24px color-mix(in oklch, var(--ink) 35%, transparent);
+    padding: 16px var(--pad) 28px; gap: 2px; overscroll-behavior: contain; max-height: calc(100dvh - var(--mast-h)); overflow-y: auto;
+    opacity: 0; translate: 0 -10px;
+    transition: opacity var(--dur) var(--ease-in), translate var(--dur) var(--ease-in), overlay var(--dur) allow-discrete, display var(--dur) allow-discrete;
   }
-  .mast-menu[open] nav { opacity: 1; translate: 0 0; visibility: visible; transition-delay: 0s; }
-  @starting-style { .mast-menu[open] nav { opacity: 0; translate: 0 -10px; } }
-  .mast-menu nav a:not(.btn) { font: 400 var(--fs-3)/1.45 var(--display); text-decoration: none; }
-  .mast-menu nav a[aria-current='page'] { color: var(--accent); }
-  .mast-menu nav .btn { margin-top: 16px; }
+  .menu-panel:popover-open { display: grid; opacity: 1; translate: 0 0; transition-timing-function: var(--ease); }
+  @starting-style { .menu-panel:popover-open { opacity: 0; translate: 0 -10px; } }
+  .menu-panel::backdrop { background: transparent; }
+  .menu-panel a:not(.btn) { font: 400 var(--fs-3)/1.45 var(--display); text-decoration: none; }
+  .menu-panel a[aria-current='page'] { color: var(--accent); }
+  .menu-panel .btn { margin-top: 16px; }
   @media (width <= 960px) {
     .mast-nav, .mast-cta { display: none; }
     .mast-menu { display: block; }
@@ -259,7 +267,7 @@ const ld = page === 'home' && {
   }
   @media (prefers-reduced-motion: no-preference) {
     .rise { opacity: 0; }
-    .rise.in { animation: rise .8s var(--ease) var(--d, 0ms) both; }
+    .rise.in { animation: rise var(--dur-slow) var(--ease) var(--d, 0ms) both; }
     @keyframes rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
     /* the city picture settles as it scrolls through */
     @supports (animation-timeline: view()) {
@@ -270,9 +278,9 @@ const ld = page === 'home' && {
   }
   @media (prefers-reduced-motion: reduce) {
     /* keep the fades that show what changed, drop the travel */
-    .btn:active, .mast-menu summary:active { transform: none; }
-    .mast-menu nav, .mast-menu[open] nav { translate: none; }
-    @starting-style { .mast-menu[open] nav { translate: none; } }
+    .btn:active, .mast-menu:active { transform: none; }
+    .menu-panel, .menu-panel:popover-open { translate: none; }
+    @starting-style { .menu-panel:popover-open { translate: none; } }
   }
   }
 </style>
