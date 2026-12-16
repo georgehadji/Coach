@@ -74,6 +74,13 @@ const el = {
       'σκέφτεσαι αλλαγή καριέρας, όμως ο φόβος σε κρατάει πίσω,',
       'τα κάνεις όλα για όλους και για σένα δεν μένει χρόνος.',
     ],
+    // [fact, what it means]
+    facts: [
+      ['20 λεπτά', 'Δωρεάν γνωριμία, χωρίς υποχρέωση'],
+      ['Online', 'Google Meet ή Zoom, από όπου είσαι'],
+      ['Από 80 €', 'Ανά συνεδρία, στο πρόγραμμα 6 μηνών'],
+      ['ICF PCC', 'Πιστοποιημένος coach από το 2017'],
+    ],
     methodTitle: 'Πώς δουλεύουμε',
     steps: [
       ['Ξεκαθάρισμα', 'Βρίσκουμε τον πραγματικό στόχο και ό,τι σε σταματάει.'],
@@ -285,6 +292,13 @@ const en: typeof el = {
       'have plenty of ideas but none of them reach the finish line,',
       'are thinking about a career change but fear holds you back,',
       'do everything for everyone and have no time left for yourself.',
+    ],
+    // [fact, what it means]
+    facts: [
+      ['20 minutes', 'Free intro call, no commitment'],
+      ['Online', 'Google Meet or Zoom, wherever you are'],
+      ['From 80 €', 'Per session, in the six-month program'],
+      ['ICF PCC', 'Certified coach since 2017'],
     ],
     methodTitle: 'How we work',
     steps: [
