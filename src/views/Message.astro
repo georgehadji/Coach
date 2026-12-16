@@ -40,7 +40,7 @@ const pic = page === 'notFound' ? { src: alley, alt: t.home.alleyAlt } : { src: 
   .msg { min-height: 60vh; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(64px, 10vw, 140px); }
   .msg-text { display: grid; justify-items: start; gap: 24px; }
   .msg :global(.msg-photo) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
-  @media (max-width: 860px) { .msg { grid-template-columns: 1fr; } .msg :global(.msg-photo) { aspect-ratio: 16 / 10; } }
+  @media (width <= 860px) { .msg { grid-template-columns: 1fr; } .msg :global(.msg-photo) { aspect-ratio: 16 / 10; } }
   h1 { font-size: var(--fs-1); letter-spacing: -.03em; max-width: 16ch; }
   .lead, .note { margin: 0; max-width: 52ch; }
   .demo { padding: 20px 24px; margin: 0; max-width: 60ch; }

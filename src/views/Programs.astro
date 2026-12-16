@@ -40,9 +40,9 @@ const pkgs = packagesFor(lang);
   h2 { font-size: var(--fs-3); }
   .meta { color: var(--ink-2); margin: -8px 0 20px; }
   .price { font: 400 var(--fs-2)/1 var(--display); letter-spacing: -.02em; margin: 20px 0; }
-  .inc { padding-left: 1.1em; margin: 0 0 28px; flex: 1; color: var(--ink-2); }
+  .inc { padding-inline-start: 1.1em; margin: 0 0 28px; flex: 1; color: var(--ink-2); }
   .inc li { margin-bottom: 6px; }
   .btn { align-self: flex-start; }
   .fine { margin-top: 32px; max-width: 60ch; }
-  @media (max-width: 960px) { .pkgs { grid-template-columns: 1fr; } }
+  @media (width <= 960px) { .pkgs { grid-template-columns: 1fr; } }
 </style>

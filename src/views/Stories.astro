@@ -37,6 +37,6 @@ const s = t.stories;
   strong { color: var(--ink); font-weight: 600; }
   .cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
   .cta h2 { max-width: 20ch; }
-  @media (max-width: 600px) { .cta h2 { font-size: var(--fs-3); } }
-  @media (max-width: 860px) { figure:nth-child(even) { justify-self: start; } }
+  @media (width <= 600px) { .cta h2 { font-size: var(--fs-3); } }
+  @media (width <= 860px) { figure:nth-child(even) { justify-self: start; } }
 </style>

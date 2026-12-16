@@ -20,7 +20,7 @@ const { lead, image, alt = '', pos = '50% 50%' } = Astro.props;
   h1 { font-size: var(--fs-1); line-height: 1; letter-spacing: -.03em; max-width: 16ch; }
   .lead { margin: 0; }
   .ph :global(.ph-photo) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
-  @media (max-width: 860px) {
+  @media (width <= 860px) {
     .ph.has-pic { grid-template-columns: 1fr; }
     .ph :global(.ph-photo) { aspect-ratio: 16 / 10; }
   }

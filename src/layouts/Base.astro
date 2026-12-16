@@ -129,10 +129,14 @@ const ld = page === 'home' && {
 </html>
 
 <style is:global>
+  @layer reset, base, components;
   /* Fallbacks sized to the web fonts' metrics (measured on Greek and Latin text), so text does not jump when they load */
   @font-face { font-family: 'Commissioner Fallback'; src: local('Arial'), local('ArialMT'); size-adjust: 100.2%; ascent-override: 101.5%; descent-override: 20.6%; line-gap-override: 0%; }
   @font-face { font-family: 'Noto Serif Display Fallback'; src: local('Georgia'); size-adjust: 106.5%; ascent-override: 100.3%; descent-override: 27.5%; line-gap-override: 0%; }
+  @layer base {
   :root {
+    color-scheme: light;
+    accent-color: var(--accent);
     /* palette taken from the portrait: pale wall, navy blazer, ink */
     --wall: #f3f5f7;
     --surface: #e7edf4;
@@ -141,9 +145,11 @@ const ld = page === 'home' && {
     --ink-2: #4d5b69;
     --accent: #244a80;
     --accent-2: #1a3966;
-    --line: rgba(28, 38, 50, .14);
+    --line: color-mix(in oklch, var(--ink) 14%, transparent);
     --ochre: #e1ad57; /* warm accent, main CTA only: ink on it 7.5:1 */
     --field: #77838f; /* form field borders: 3:1 against wall and surface */
+    --danger: #b3261e;
+    --mast-h: 68px;
     --display: 'Noto Serif Display Variable', 'Noto Serif Display Fallback', Georgia, serif;
     --text: 'Commissioner Variable', 'Commissioner Fallback', Arial, sans-serif;
     /* six sizes: small, body, lead, 3, 2, 1 (the hero name and the footer close are the page's one display size) */
@@ -157,8 +163,14 @@ const ld = page === 'home' && {
     --radius: 22px;
     --ease: cubic-bezier(.2, .7, .1, 1);
   }
+  }
+  @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; }
+  img { max-width: 100%; height: auto; display: block; }
+  }
+  @layer base {
+  /* 5: in-page links land below the sticky bar */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; interpolate-size: allow-keywords; scroll-padding-block-start: var(--mast-h); }
   body { margin: 0; background: var(--wall); color: var(--ink); font: 400 var(--fs-body)/1.6 var(--text); -webkit-font-smoothing: antialiased; }
   a, button, summary, input, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
@@ -167,9 +179,10 @@ const ld = page === 'home' && {
   p { margin: 0 0 1em; }
   p, li { text-wrap: pretty; }
   a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
-  img { max-width: 100%; height: auto; display: block; }
   ::selection { background: var(--surface-2); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  }
+  @layer components {
 
   .wrap { max-width: 1320px; margin-inline: auto; padding-inline: var(--pad); }
   .section { padding-block: clamp(64px, 9vw, 128px); }
@@ -178,7 +191,7 @@ const ld = page === 'home' && {
   .note { font-size: var(--fs-small); color: var(--ink-2); }
   .measure { max-width: 62ch; }
   .panel { background: var(--surface); border-radius: var(--radius); padding: clamp(28px, 5vw, 64px); }
-  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+  @media (width <= 860px) { .split { grid-template-columns: 1fr; } }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .8em 1.5em;
@@ -197,13 +210,13 @@ const ld = page === 'home' && {
   /* instant feedback on press */
   .btn:active, .mast-menu summary:active { transform: scale(.97); transition: transform 100ms ease-out; }
 
-  .skip { position: absolute; left: -9999px; }
-  .skip:focus { left: 1rem; top: 1rem; background: var(--wall); padding: .6rem 1rem; z-index: 200; }
+  .skip { position: absolute; inset-block-start: 1rem; inset-inline-start: 1rem; z-index: 200; background: var(--wall); padding: .6rem 1rem; }
+  .skip:not(:focus-visible) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; padding: 0; }
 
   /* masthead: a plain bar in the page colour */
-  .masthead { position: sticky; top: 0; z-index: 50; background: var(--wall); }
-  .mast-row { display: flex; align-items: center; gap: 24px; min-height: 68px; }
-  .mast-name { font: 600 var(--fs-body)/1 var(--text); letter-spacing: -.01em; text-decoration: none; margin-right: auto; }
+  .masthead { position: sticky; inset-block-start: 0; z-index: 50; background: var(--wall); }
+  .mast-row { display: flex; align-items: center; gap: 24px; min-height: var(--mast-h); }
+  .mast-name { font: 600 var(--fs-body)/1 var(--text); letter-spacing: -.01em; text-decoration: none; margin-inline-end: auto; }
   .mast-nav { display: flex; gap: clamp(16px, 2.2vw, 32px); font-size: var(--fs-small); }
   .mast-nav a { text-decoration: none; padding-block: 6px; border-bottom: 2px solid transparent; }
   .mast-nav a[aria-current='page'] { border-bottom-color: var(--ink); }
@@ -216,7 +229,7 @@ const ld = page === 'home' && {
   .mast-menu summary::-webkit-details-marker { display: none; }
   .mast-menu::details-content { transition: content-visibility .35s allow-discrete; }
   .mast-menu nav {
-    position: fixed; inset: 68px 0 auto 0; background: var(--wall); box-shadow: 0 24px 40px -24px rgba(28, 38, 50, .35);
+    position: fixed; inset: var(--mast-h) 0 auto 0; background: var(--wall); box-shadow: 0 24px 40px -24px color-mix(in oklch, var(--ink) 35%, transparent);
     padding: 16px var(--pad) 28px; display: grid; gap: 2px;
     opacity: 0; translate: 0 -10px; visibility: hidden;
     transition: opacity .25s var(--ease), translate .35s var(--ease), visibility 0s .35s;
@@ -226,7 +239,7 @@ const ld = page === 'home' && {
   .mast-menu nav a:not(.btn) { font: 400 var(--fs-3)/1.45 var(--display); text-decoration: none; }
   .mast-menu nav a[aria-current='page'] { color: var(--accent); }
   .mast-menu nav .btn { margin-top: 16px; }
-  @media (max-width: 960px) {
+  @media (width <= 960px) {
     .mast-nav, .mast-cta { display: none; }
     .mast-menu { display: block; }
   }
@@ -238,22 +251,28 @@ const ld = page === 'home' && {
   .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
   .footer-grid p { margin-bottom: .35em; }
   .footer-name { font: 600 var(--fs-lead)/1.2 var(--text); }
-  .footer-small { max-width: 62ch; font-size: var(--fs-body); color: rgba(243, 245, 247, .84); margin: 0 0 .3em; }
+  .footer-small { max-width: 62ch; font-size: var(--fs-body); color: color-mix(in oklch, var(--wall) 84%, transparent); margin: 0 0 .3em; }
   .footer-first { margin-top: 48px; }
 
   @media (prefers-contrast: more) {
-    :root { --ink-2: #2c3a48; --line: rgba(28, 38, 50, .45); }
+    :root { --ink-2: #2c3a48; --line: color-mix(in oklch, var(--ink) 45%, transparent); }
   }
-  .rise { opacity: 0; }
-  .rise.in { animation: rise .8s var(--ease) var(--d, 0ms) both; }
-  @keyframes rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
-  /* the city picture settles as it scrolls through */
-  @supports (animation-timeline: view()) {
-    main > figure img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-    @keyframes settle { from { scale: 1.12; } to { scale: 1; } }
-    main > figure picture { display: block; overflow: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { opacity: 0; }
+    .rise.in { animation: rise .8s var(--ease) var(--d, 0ms) both; }
+    @keyframes rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+    /* the city picture settles as it scrolls through */
+    @supports (animation-timeline: view()) {
+      main > figure img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+      @keyframes settle { from { scale: 1.12; } to { scale: 1; } }
+      main > figure picture { display: block; overflow: hidden; }
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+    /* keep the fades that show what changed, drop the travel */
+    .btn:active, .mast-menu summary:active { transform: none; }
+    .mast-menu nav, .mast-menu[open] nav { translate: none; }
+    @starting-style { .mast-menu[open] nav { translate: none; } }
+  }
   }
 </style>

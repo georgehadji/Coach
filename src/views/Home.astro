@@ -131,8 +131,10 @@ const pkgs = packagesFor(lang);
     /* one line across the whole measure: the name is about 8.8em wide */
     font-size: min(calc((min(100vw, 1320px) - 2 * var(--pad)) / 9), 9.5rem); line-height: .95; letter-spacing: -.035em;
   }
-  .name span { animation: word .9s var(--ease) both; animation-delay: calc(var(--i) * 160ms + 100ms); }
-  @keyframes word { from { opacity: 0; translate: 0 .3em; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .name span { animation: word .9s var(--ease) both; animation-delay: calc(var(--i) * 160ms + 100ms); }
+    @keyframes word { from { opacity: 0; translate: 0 .3em; } }
+  }
   .hero-text { grid-area: text; }
   .intro { font: 400 var(--fs-3)/1.2 var(--display); letter-spacing: -.015em; margin: 0 0 16px; }
   .hero .lead { margin: 0 0 32px; max-width: 34em; }
@@ -141,8 +143,8 @@ const pkgs = packagesFor(lang);
   .hero :global(.hero-photo) { grid-area: photo; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 22%; border-radius: var(--radius); }
 
   .pains { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
-  .pains li { font: 400 var(--fs-3)/1.3 var(--display); letter-spacing: -.01em; padding-left: 28px; position: relative; }
-  .pains li::before { content: ''; position: absolute; left: 0; top: .62em; width: 12px; height: 2px; background: var(--accent); }
+  .pains li { font: 400 var(--fs-3)/1.3 var(--display); letter-spacing: -.01em; padding-inline-start: 28px; position: relative; }
+  .pains li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: .62em; width: 12px; height: 2px; background: var(--accent); }
 
   .method h2 { margin-bottom: clamp(32px, 4vw, 56px); }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); counter-reset: step; }
@@ -180,19 +182,22 @@ const pkgs = packagesFor(lang);
 
   .faq { display: grid; gap: 8px; }
   .faq details { background: var(--surface); border-radius: 16px; padding-inline: 24px; }
-  .faq summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; position: relative; font-size: var(--fs-lead); font-weight: 500; }
+  .faq summary { list-style: none; cursor: pointer; padding-block: 22px; padding-inline: 0 40px; position: relative; font-size: var(--fs-lead); font-weight: 500; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: '+'; position: absolute; right: 4px; top: 50%; translate: 0 -50%; font-size: 1.6rem; font-weight: 300; color: var(--accent); transition: rotate .3s var(--ease); }
+  .faq summary::after { content: '+'; position: absolute; inset-inline-end: 4px; inset-block-start: 50%; translate: 0 -50%; font-size: 1.6rem; font-weight: 300; color: var(--accent); transition: rotate .3s var(--ease); }
   .faq details[open] summary::after { rotate: 45deg; }
   @media (hover: hover) { .faq summary:hover { color: var(--accent); } }
   .faq details::details-content { block-size: 0; overflow: clip; transition: block-size .35s var(--ease), content-visibility .35s allow-discrete; }
   .faq details[open]::details-content { block-size: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    .faq summary::after, .faq details::details-content { transition: none; }
+  }
   .faq details p { color: var(--ink-2); padding-bottom: 22px; margin: 0; max-width: 60ch; }
 
-  @media (max-width: 960px) {
+  @media (width <= 960px) {
     .steps, .pkgs, .quotes { grid-template-columns: 1fr; }
   }
-  @media (max-width: 860px) {
+  @media (width <= 860px) {
     .hero { grid-template-columns: 1fr; grid-template-areas: 'name' 'photo' 'text'; row-gap: 24px; }
     .name { flex-direction: column; font-size: clamp(3.4rem, 17vw, 7rem); margin: 0; }
     .hero :global(.hero-photo) { aspect-ratio: 16 / 10; }
