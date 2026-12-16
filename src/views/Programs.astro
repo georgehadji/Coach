@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import notebook from '../assets/places/notebook.webp';
+import calendar from '../assets/places/calendar.jpg';
 import { copy, routes, packagesFor, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -10,7 +10,7 @@ const p = t.programs;
 const pkgs = packagesFor(lang);
 ---
 <Base title={p.title} description={p.description} lang={lang} page="programs">
-  <PageHead lead={p.lead} image={notebook} alt={t.home.notebookAlt}>{p.heading}</PageHead>
+  <PageHead lead={p.lead} image={calendar} alt={t.home.calendarAlt}>{p.heading}</PageHead>
 
   <section class="wrap programs">
     <ul class="pkgs">

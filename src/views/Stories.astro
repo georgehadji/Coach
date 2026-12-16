@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import rooftops from '../assets/places/acropolis-rooftops.jpg';
+import steps from '../assets/places/steps.jpg';
 import { copy, routes, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -9,7 +9,7 @@ const t = copy[lang];
 const s = t.stories;
 ---
 <Base title={s.title} description={s.description} lang={lang} page="stories">
-  <PageHead lead={s.lead} image={rooftops} alt={t.home.rooftopsAlt}>{s.heading}</PageHead>
+  <PageHead lead={s.lead} image={steps} alt={t.home.stepsAlt} pos="50% 25%">{s.heading}</PageHead>
 
   <section class="wrap quotes">
     {t.testimonials.map((q) => (

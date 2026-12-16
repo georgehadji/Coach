@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import city from '../assets/places/athens-lycabettus.jpg';
+import call from '../assets/places/call.jpg';
 import { site } from '../config';
 import { copy, routes, type Lang } from '../i18n';
 interface Props { lang: Lang }
@@ -16,7 +16,7 @@ const channels = [
 ];
 ---
 <Base title={c.title} description={c.description} lang={lang} page="contact">
-  <PageHead lead={c.lead} image={city} alt={h.cityAlt}>{c.heading}</PageHead>
+  <PageHead lead={c.lead} image={call} alt={h.callAlt}>{c.heading}</PageHead>
 
   <section class="wrap contact">
     <div id="cal" class="panel cal" data-loading={c.calLoading}>

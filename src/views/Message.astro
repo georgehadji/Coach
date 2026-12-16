@@ -3,13 +3,13 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../config';
 import { Picture } from 'astro:assets';
-import city from '../assets/places/athens-lycabettus.jpg';
-import notebook from '../assets/places/notebook.webp';
+import alley from '../assets/places/alley.jpg';
+import phone from '../assets/places/phone.jpg';
 import { copy, routes, type Lang } from '../i18n';
 interface Props { lang: Lang; page: 'check' | 'thanks' | 'notFound' }
 const { lang, page } = Astro.props;
 const t = copy[lang];
-const pic = page === 'notFound' ? { src: city, alt: t.home.cityAlt } : { src: notebook, alt: t.home.notebookAlt };
+const pic = page === 'notFound' ? { src: alley, alt: t.home.alleyAlt } : { src: phone, alt: t.home.phoneAlt };
 ---
 <Base title={t[page].title} lang={lang} page={page} noindex>
   <section class="msg wrap">

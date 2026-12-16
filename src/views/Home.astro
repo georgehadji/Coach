@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
 import { Picture } from 'astro:assets';
-import city from '../assets/places/athens-lycabettus.jpg';
-import rooftops from '../assets/places/acropolis-rooftops.jpg';
-import notebook from '../assets/places/notebook.webp';
+import band from '../assets/places/band.jpg';
+import terrace from '../assets/places/terrace.jpg';
+import planner from '../assets/places/planner.jpg';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { copy, routes, packagesFor, type Lang } from '../i18n';
 interface Props { lang: Lang }
@@ -38,8 +38,8 @@ const pkgs = packagesFor(lang);
   </section>
 
   <figure class="band">
-    <Picture src={city} alt={h.cityAlt} widths={[800, 1400, 2000]} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="webp" />
-    <figcaption class="wrap note">{h.cityCaption}</figcaption>
+    <Picture src={band} alt={h.bandAlt} widths={[800, 1400, 2000]} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="webp" />
+    <figcaption class="wrap note">{h.bandCaption}</figcaption>
   </figure>
 
   <section class="wrap">
@@ -99,7 +99,7 @@ const pkgs = packagesFor(lang);
       <div>
         <h2 class="nl-kicker">{h.nlTitle}</h2>
         <p class="note">{h.nlText}</p>
-        <Picture class="nl-photo" src={notebook} alt={h.notebookAlt} widths={[480, 800]} sizes="(max-width: 860px) 100vw, 40vw" formats={['avif', 'webp']} fallbackFormat="webp" />
+        <Picture class="nl-photo" src={planner} alt={h.plannerAlt} widths={[480, 800]} sizes="(max-width: 860px) 100vw, 40vw" formats={['avif', 'webp']} fallbackFormat="webp" />
       </div>
       <NewsletterForm lang={lang} />
     </div>
@@ -108,7 +108,7 @@ const pkgs = packagesFor(lang);
   <section class="section wrap split">
     <div>
       <h2>{h.faqTitle}</h2>
-      <Picture class="faq-photo" src={rooftops} alt={h.rooftopsAlt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 44vw" formats={['avif', 'webp']} fallbackFormat="webp" />
+      <Picture class="faq-photo" src={terrace} alt={h.terraceAlt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 44vw" formats={['avif', 'webp']} fallbackFormat="webp" />
     </div>
     <div class="faq">
       {h.faq.map(([q, a]) => (
@@ -175,7 +175,7 @@ const pkgs = packagesFor(lang);
   .nl-panel { align-items: start; }
   .nl-panel :global(.nl-photo) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; margin-top: 28px; }
   .band { margin: 0 0 clamp(120px, 14vw, 200px); }
-  .band :global(img) { display: block; width: 100%; height: clamp(280px, 56vh, 640px); object-fit: cover; object-position: 50% 60%; }
+  .band :global(img) { display: block; width: 100%; height: clamp(280px, 56vh, 640px); object-fit: cover; object-position: 50% 55%; }
   .band figcaption { margin-top: 12px; }
   :global(.faq-photo) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); margin-top: clamp(28px, 4vw, 48px); }
   .nl-kicker { font: 400 clamp(1.9rem, 3.2vw, 2.8rem)/1.08 var(--display); letter-spacing: -.02em; margin-bottom: 16px; }
