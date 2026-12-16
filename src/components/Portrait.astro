@@ -1,30 +1,19 @@
 ---
-// Portrait of the coach. Uses site.portrait when set, otherwise a monogram placeholder.
-import { site } from '../config';
-interface Props { caption?: string; ratio?: string; class?: string }
-const { caption = `Πορτρέτο — ${site.name}`, ratio = '4 / 5', class: cls } = Astro.props;
-const initials = site.name.split(' ').map((w) => w[0]).join('');
+// The coach's portrait, served in responsive sizes and modern formats.
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.webp';
+import { copy, type Lang } from '../i18n';
+interface Props { lang: Lang; sizes: string; eager?: boolean; class?: string }
+const { lang, sizes, eager = false, class: cls } = Astro.props;
 ---
-<figure class:list={['portrait', cls]}>
-  <div class="frame" style={`aspect-ratio:${ratio}`}>
-    {site.portrait
-      ? <img src={site.portrait} alt={site.name} loading="lazy" decoding="async" />
-      : <div class="mono" aria-hidden="true">{initials}</div>}
-  </div>
-  <figcaption class="kicker">{caption}</figcaption>
-</figure>
-
-<style>
-  .portrait { margin: 0; }
-  .frame { position: relative; overflow: hidden; background: var(--paper-2); }
-  .frame img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 1s var(--ease), transform 1.4s var(--ease); }
-  @media (hover: hover) { .portrait:hover img { filter: grayscale(.2); transform: scale(1.03); } }
-  .mono {
-    position: absolute; inset: 0; display: grid; place-items: center;
-    background:
-      radial-gradient(120% 80% at 20% 10%, rgba(180, 68, 28, .22), transparent 60%),
-      linear-gradient(160deg, #d9cdb9, #a8977f);
-    font: italic 300 clamp(6rem, 16vw, 14rem)/1 var(--display); letter-spacing: -.06em; color: rgba(23, 19, 15, .82);
-  }
-  figcaption { margin-top: 12px; color: var(--ink-2); }
-</style>
+<Picture
+  src={portrait}
+  alt={copy[lang].portraitAlt}
+  widths={[480, 800, 1200]}
+  sizes={sizes}
+  formats={['avif', 'webp']}
+  fallbackFormat="webp"
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  class={cls}
+/>

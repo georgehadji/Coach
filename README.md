@@ -1,6 +1,6 @@
 # Coach website
 
-Στατικό site για coach, χτισμένο με [Astro](https://astro.build). Φιλοξενείται δωρεάν στο Cloudflare Pages. Χρησιμοποιεί μόνο δωρεάν ή οικονομικά εργαλεία: Brevo, Cal.com, Stripe Payment Links.
+Concept project για portfolio: στατικό δίγλωσσο (EL/EN) site για έναν φανταστικό coach, χτισμένο με [Astro](https://astro.build). Live: https://coach-eight-iota.vercel.app. Case study: [docs/case-study.md](docs/case-study.md). Χρησιμοποιεί μόνο δωρεάν ή οικονομικά εργαλεία: Brevo, Cal.com, Stripe Payment Links.
 
 Πλήρεις προδιαγραφές, stack και κόστη: [docs/prodiagrafes.md](docs/prodiagrafes.md).
 
@@ -17,12 +17,14 @@ npm run build    # παράγει το dist/
 
 | Τι | Πού |
 |---|---|
-| Όνομα, email, ΑΦΜ, Cal.com link, πακέτα, τιμές, Stripe links, μαρτυρίες | `src/config.ts` |
-| Κείμενα σελίδων | `src/pages/*.astro` |
+| Όνομα, email, ΑΦΜ, Cal.com link, τιμές, Stripe links, `demo` | `src/config.ts` |
+| Όλα τα κείμενα (ελληνικά και αγγλικά), μαρτυρίες, διαδρομές | `src/i18n.ts` |
+| Διάταξη σελίδων (κοινή για τις δύο γλώσσες) | `src/views/*.astro` |
+| Πορτρέτο (βγαίνει αυτόματα σε AVIF/WebP, 3 μεγέθη) | `src/assets/portrait.webp` |
 | Χρώματα και γραμματοσειρές | `src/layouts/Base.astro` (μεταβλητές `:root`) |
-| Φωτογραφίες, PDF lead magnet | `public/` |
+| PDF οδηγός (πηγή στο `guide/odigos.typ`), OG image | `public/` |
 
-Αναζητήστε το `[ΣΥΜΠΛΗΡΩΣΤΕ]` για όσα λείπουν.
+Με `demo: true` η φόρμα και το ημερολόγιο δεν καλούν Brevo ή Cal.com· δείχνουν τις σελίδες επιβεβαίωσης. Για πραγματική χρήση: `demo: false` και τα env vars παρακάτω.
 
 ## Δημοσίευση
 

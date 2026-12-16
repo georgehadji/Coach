@@ -1,63 +1,29 @@
-// Όλα τα στοιχεία του coach σε ένα σημείο.
-// ΠΡΟΣΟΧΗ: τα στοιχεία επικοινωνίας, επιχείρησης, τιμές και μαρτυρίες είναι ΦΑΝΤΑΣΤΙΚΑ (demo).
-// Αντικαταστήστε τα με πραγματικά πριν το launch.
+// Στοιχεία του coach που δεν αλλάζουν με τη γλώσσα. Τα κείμενα είναι στο src/i18n.ts.
+// Concept project για portfolio: ο coach, τα στοιχεία, οι τιμές και οι μαρτυρίες είναι φανταστικά.
+// Οι τιμές επικοινωνίας είναι επίτηδες μη πραγματικές (example.com, αριθμός που δεν καλείται).
 export const site = {
-  name: 'Αντώνιος Σακελλάρης',
+  // true = η φόρμα και το ημερολόγιο δεν καλούν τρίτες υπηρεσίες, δείχνουν demo επιβεβαίωση
+  demo: true,
+  url: 'https://coach-eight-iota.vercel.app',
+  name: 'Νικόλαος Βλαχάκης',
+  nameEn: 'Nikolaos Vlachakis',
   role: 'Life & Career Coach',
-  // Πορτρέτο στο public/, π.χ. '/images/portrait.jpg'. Κενό = διακοσμητικό placeholder.
-  portrait: '/images/portrait.webp',
-  tagline: 'Από το «κόλλησα» στο επόμενο βήμα σου, με σχέδιο και υποστήριξη.',
-  email: 'hello@sakellaris-coaching.gr',
-  phone: '+30 694 512 3870',
-  whatsapp: '306945123870', // μόνο ψηφία, για wa.me link
-  // Στοιχεία επιχείρησης (υποχρεωτικά στο footer)
+  email: 'hello@example.com',
+  phone: '+30 210 000 0000',
+  whatsapp: '302100000000', // μόνο ψηφία, για wa.me link
   business: {
-    legalName: 'Σακελλάρης Αντώνιος του Γεωργίου',
-    vat: '147258369 · ΔΟΥ Ψυχικού',
-    address: 'Σκουφά 42, 106 73 Αθήνα',
+    legalName: 'Βλαχάκης Νικόλαος (φανταστικός)',
+    vat: '000000000',
+    address: 'Αθήνα',
   },
-  // Cal.com: username/event, π.χ. 'maria-coach/gnorimia'
-  calLink: 'antonios-sakellaris/gnorimia',
-  // Lead magnet που κατεβαίνει μετά την επιβεβαίωση εγγραφής (αρχείο στο public/)
-  leadMagnet: { title: 'Οδηγός: 5 ερωτήσεις για να ξεκαθαρίσεις τον επόμενο στόχο σου', file: '/odigos.pdf' },
-  social: {
-    instagram: 'https://instagram.com/sakellaris.coaching',
-    linkedin: 'https://www.linkedin.com/in/antonios-sakellaris',
-  },
+  // Cal.com: username/event. Δεν χρησιμοποιείται όσο demo = true.
+  calLink: 'demo/gnorimia',
+  leadMagnet: '/odigos.pdf',
 };
 
-// Πακέτα: το stripeLink είναι Stripe Payment Link. Κενό = μόνο κουμπί γνωριμίας.
+// Τιμές και Stripe Payment Links. Τα κείμενα κάθε πακέτου είναι στο i18n.ts, με την ίδια σειρά.
 export const packages = [
-  {
-    name: 'Μία συνεδρία',
-    price: '90 €',
-    duration: '60 λεπτά',
-    forWho: 'Για ένα συγκεκριμένο ζήτημα που θέλεις να ξεκαθαρίσεις τώρα.',
-    includes: ['1 online συνεδρία 60′', 'Γραπτή σύνοψη και επόμενα βήματα'],
-    stripeLink: '',
-  },
-  {
-    name: 'Πρόγραμμα 3 μηνών',
-    price: '540 €',
-    duration: '12 εβδομάδες',
-    forWho: 'Για ουσιαστική αλλαγή: στόχος, σχέδιο, εφαρμογή, λογοδοσία.',
-    includes: ['6 συνεδρίες 60′ (κάθε 2 εβδομάδες)', 'Υποστήριξη μέσω email ανάμεσα στις συνεδρίες', 'Ασκήσεις και εργαλεία'],
-    stripeLink: '',
-    featured: true,
-  },
-  {
-    name: 'Πρόγραμμα 6 μηνών',
-    price: '960 €',
-    duration: '24 εβδομάδες',
-    forWho: 'Για μεγάλες μεταβάσεις: αλλαγή καριέρας, νέα επιχείρηση, ηγεσία.',
-    includes: ['12 συνεδρίες 60′', 'Προτεραιότητα στην επικοινωνία', 'Ενδιάμεσες αξιολογήσεις προόδου'],
-    stripeLink: '',
-  },
-];
-
-// Μαρτυρίες: μόνο με γραπτή συγκατάθεση του πελάτη. Οι παρακάτω είναι φανταστικές (demo).
-export const testimonials = [
-  { quote: 'Σε τρεις μήνες είχα ξεκάθαρο σχέδιο και έκανα το βήμα που ανέβαλλα δύο χρόνια: άφησα την εταιρεία και ξεκίνησα το δικό μου studio.', author: 'Ελένη Κ.', role: 'Brand designer, Αθήνα' },
-  { quote: 'Οι συνεδρίες με βοήθησαν να βάλω προτεραιότητες και να σταματήσω να τα κάνω όλα μόνος. Η ομάδα μου το κατάλαβε πρώτη.', author: 'Νίκος Π.', role: 'Ιδιοκτήτης εστιατορίου, Θεσσαλονίκη' },
-  { quote: 'Ένιωσα ότι κάποιος με ακούει πραγματικά και με ωθεί μπροστά. Πήρα τη θέση διευθύντριας που φοβόμουν να διεκδικήσω.', author: 'Μαρία Δ.', role: 'Διευθύντρια σχολείου, Πάτρα' },
+  { price: '90 €', stripeLink: '' },
+  { price: '540 €', stripeLink: '', featured: true },
+  { price: '960 €', stripeLink: '' },
 ];

@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { copy, routes, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const s = t.stories;
+---
+<Base title={s.title} description={s.description} lang={lang} page="stories">
+  <PageHead lead={s.lead}>{s.heading}</PageHead>
+
+  <section class="wrap quotes">
+    {t.testimonials.map((q) => (
+      <figure>
+        <blockquote>«{q.quote}»</blockquote>
+        <figcaption><strong>{q.author}</strong>, {q.role}</figcaption>
+      </figure>
+    ))}
+  </section>
+
+  <section class="section wrap">
+    <div class="panel cta">
+      <h2>{s.ctaTitle}</h2>
+      <a class="btn" href={routes.contact[lang]}>{t.cta}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .quotes { display: grid; gap: clamp(48px, 7vw, 96px); }
+  figure { margin: 0; max-width: 34ch; font-size: clamp(1.7rem, 3.2vw, 2.7rem); }
+  figure:nth-child(even) { justify-self: end; }
+  blockquote { margin: 0 0 20px; font: 400 1em/1.22 var(--display); letter-spacing: -.015em; }
+  figcaption { font-size: 1rem; color: var(--ink-2); }
+  strong { color: var(--ink); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+  .cta h2 { max-width: 20ch; }
+  @media (max-width: 860px) { figure:nth-child(even) { justify-self: start; } }
+</style>

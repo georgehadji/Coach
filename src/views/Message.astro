@@ -1,0 +1,37 @@
+---
+// Short single-message pages: check email, thank you, not found.
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+import { copy, routes, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'check' | 'thanks' | 'notFound' }
+const { lang, page } = Astro.props;
+const t = copy[lang];
+---
+<Base title={t[page].title} lang={lang} page={page} noindex>
+  <section class="msg wrap">
+    {page === 'check' && <>
+      <h1>{t.check.title}</h1>
+      <p class="lead">{t.check.text}</p>
+      <p class="note">{t.check.hint}</p>
+      {site.demo && <p class="panel demo">{t.check.demo} <a class="link" href={routes.thanks[lang]}>{t.check.demoLink}</a></p>}
+      <a class="link" href={routes.home[lang]}>{t.check.back}</a>
+    </>}
+    {page === 'thanks' && <>
+      <h1>{t.thanks.heading}</h1>
+      <p class="lead">{t.thanks.text}</p>
+      <a class="btn" href={site.leadMagnet} download>{t.thanks.download}</a>
+    </>}
+    {page === 'notFound' && <>
+      <h1>{t.notFound.heading}</h1>
+      <p class="lead">{t.notFound.text}</p>
+      <a class="btn" href={routes.home[lang]}>{t.notFound.back}</a>
+    </>}
+  </section>
+</Base>
+
+<style>
+  .msg { min-height: 60vh; display: grid; align-content: center; justify-items: start; gap: 24px; padding-block: clamp(64px, 10vw, 140px); }
+  h1 { font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -.03em; max-width: 16ch; }
+  .lead, .note { margin: 0; max-width: 52ch; }
+  .demo { padding: 20px 24px; margin: 0; max-width: 60ch; }
+</style>

@@ -1,23 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { site } from '../config';
+import View from '../views/Message.astro';
 ---
-<Base title="Ευχαριστώ" noindex>
-  <section class="msg pad">
-    <p class="kicker load"><span class="rust">Η εγγραφή επιβεβαιώθηκε</span></p>
-    <h1 class="display-l lines">
-      <span class="l" style="--i:0"><span>Καλωσόρισες</span></span>
-      <span class="l" style="--i:1"><span><em>στη λίστα.</em></span></span>
-    </h1>
-    <p class="lead load" style="--i:1">Ο οδηγός σου είναι έτοιμος: «{site.leadMagnet.title}».</p>
-    <p class="row load" style="--i:2">
-      <a class="btn" href={site.leadMagnet.file} download>Κατέβασε τον οδηγό <span aria-hidden="true">↓</span></a>
-      <a class="btn-line" href="/epikoinonia">Κλείσε δωρεάν γνωριμία</a>
-    </p>
-  </section>
-</Base>
-
-<style>
-  .msg { min-height: 70vh; display: grid; align-content: center; gap: 28px; padding-block: 96px; }
-  .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
-</style>
+<View lang="el" page="thanks" />

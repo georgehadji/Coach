@@ -2,18 +2,18 @@
 // Build: typst compile --font-path guide/fonts --ignore-system-fonts guide/odigos.typ public/odigos.pdf
 
 // ── tokens (same palette as the site) ──
-#let paper = rgb("#f3ede3")
-#let paper2 = rgb("#e9e0d1")
-#let ink = rgb("#17130f")
-#let ink2 = rgb("#4a423a")
-#let rust = rgb("#b4441c")
-#let rust-hi = rgb("#e47e57")
+#let paper = rgb("#f4f5f3")
+#let paper2 = rgb("#e7edf4")
+#let ink = rgb("#1c2632")
+#let ink2 = rgb("#4d5b69")
+#let rust = rgb("#244a80")
+#let rust-hi = rgb("#a9c3e3")
 #let serif = ("NSD Greek", "NSD Latin")
 #let sans = ("Commissioner Greek", "Commissioner Latin")
 
 #set document(
   title: "Οδηγός: 5 ερωτήσεις για να ξεκαθαρίσεις τον επόμενο στόχο σου",
-  author: "Αντώνιος Σακελλάρης",
+  author: "Νικόλαος Βλαχάκης",
 )
 #set text(lang: "el", font: sans, size: 10.5pt, weight: 400, fill: ink, hyphenate: false)
 #set par(leading: 0.75em, spacing: 1.1em, justify: false)
@@ -27,7 +27,7 @@
     let n = counter(page).get().first()
     if n > 1 {
       set text(size: 7.5pt, tracking: 0.14em, fill: ink2)
-      grid(columns: (1fr, auto), upper[Αντώνιος Σακελλάρης · Life & Career Coach], str(n))
+      grid(columns: (1fr, auto), upper[Νικόλαος Βλαχάκης · Life & Career Coach], str(n))
     }
   },
 )
@@ -90,7 +90,7 @@
 
 // ═════════ COVER ═════════
 #page(margin: (top: 22mm, bottom: 22mm, x: margin-x), footer: none)[
-  #grid(columns: (1fr, auto), kicker(color: ink)[Αντώνιος Σακελλάρης], kicker[Δωρεάν οδηγός])
+  #grid(columns: (1fr, auto), kicker(color: ink)[Νικόλαος Βλαχάκης], kicker[Δωρεάν οδηγός])
   #v(3pt)
   #rule(w: 0.8pt)
   #v(1fr)
@@ -112,7 +112,7 @@
     columns: (1fr, 1fr),
     column-gutter: 12mm,
     text(size: 11pt, fill: ink2)[Ένα πρακτικό τετράδιο εργασίας. Χρειάζεσαι 30 λεπτά, ένα στυλό και λίγη ησυχία.],
-    align(right + bottom, kicker(color: ink)[sakellaris-coaching.gr]),
+    align(right + bottom, kicker(color: ink)[coach-eight-iota.vercel.app]),
   )
 ]
 
@@ -228,11 +228,11 @@
       #v(4pt)
       #text(size: 10.5pt)[Κλείσε μια δωρεάν γνωριμία 20 λεπτών. Φέρε τις απαντήσεις σου και ξεκινάμε από εκεί.]
       #v(10pt)
-      #text(size: 11pt, weight: 600)[#link("https://sakellaris-coaching.gr/epikoinonia")[sakellaris-coaching.gr/epikoinonia →]]
+      #text(size: 11pt, weight: 600)[#link("https://coach-eight-iota.vercel.app/epikoinonia")[coach-eight-iota.vercel.app/epikoinonia]]
       #v(2pt)
-      #text(size: 9pt)[hello\@sakellaris-coaching.gr · +30 694 512 3870]
+      #text(size: 9pt)[hello\@example.com · +30 210 000 0000]
     ]
     v(8pt)
-    text(size: 7.5pt, fill: ink2)[Το coaching δεν αποτελεί ψυχοθεραπεία ούτε ιατρική ή νομική συμβουλή. © 2026 Αντώνιος Σακελλάρης.]
+    text(size: 7.5pt, fill: ink2)[Το coaching δεν αποτελεί ψυχοθεραπεία ούτε ιατρική ή νομική συμβουλή. © 2026 Νικόλαος Βλαχάκης.]
   },
 )
