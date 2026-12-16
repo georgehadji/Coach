@@ -134,7 +134,6 @@ const el = {
     title: 'Μαρτυρίες',
     description: 'Τι λένε άνθρωποι που ολοκλήρωσαν πρόγραμμα coaching.',
     heading: 'Ιστορίες αλλαγής',
-    lead: 'Οι μαρτυρίες είναι φανταστικές, για τις ανάγκες του concept project.',
     ctaTitle: 'Η δική σου ιστορία ξεκινά με μια κουβέντα.',
   },
   testimonials: [
@@ -295,7 +294,6 @@ const en: typeof el = {
     title: 'Testimonials',
     description: 'What people who completed a coaching program say.',
     heading: 'Stories of change',
-    lead: 'These testimonials are fictional, written for this concept project.',
     ctaTitle: 'Your story starts with a conversation.',
   },
   testimonials: [

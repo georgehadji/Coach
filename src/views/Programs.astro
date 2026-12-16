@@ -37,9 +37,9 @@ const pkgs = packagesFor(lang);
   .pkg { background: var(--surface); border-radius: var(--radius); padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; }
   .pkg.featured { background: var(--ink); color: var(--wall); }
   .pkg.featured .meta, .pkg.featured .inc { color: var(--surface-2); }
-  h2 { font-size: clamp(1.6rem, 2.4vw, 2rem); }
+  h2 { font-size: var(--fs-3); }
   .meta { color: var(--ink-2); margin: -8px 0 20px; }
-  .price { font: 400 clamp(2.4rem, 4vw, 3.2rem)/1 var(--display); letter-spacing: -.02em; margin: 20px 0; }
+  .price { font: 400 var(--fs-2)/1 var(--display); letter-spacing: -.02em; margin: 20px 0; }
   .inc { padding-left: 1.1em; margin: 0 0 28px; flex: 1; color: var(--ink-2); }
   .inc li { margin-bottom: 6px; }
   .btn { align-self: flex-start; }

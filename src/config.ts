@@ -12,7 +12,7 @@ export const site = {
   phone: '+30 210 000 0000',
   whatsapp: '302100000000', // μόνο ψηφία, για wa.me link
   business: {
-    legalName: 'Βλαχάκης Νικόλαος (φανταστικός)',
+    legalName: 'Βλαχάκης Νικόλαος',
     vat: '000000000',
     address: 'Αθήνα',
   },

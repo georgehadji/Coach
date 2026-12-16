@@ -14,8 +14,8 @@ const { lang = 'el' } = Astro.props;
 <style>
   .legal { padding-block: clamp(56px, 9vw, 120px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
   .prose { max-width: 62ch; }
-  .prose :global(h1) { font-size: clamp(2.8rem, 6.5vw, 5.6rem); line-height: 1; letter-spacing: -.03em; margin-bottom: 28px; }
-  .prose :global(h2) { font-size: clamp(1.5rem, 2.4vw, 2rem); margin: 64px 0 16px; }
+  .prose :global(h1) { font-size: var(--fs-1); line-height: 1; letter-spacing: -.03em; margin-bottom: 28px; }
+  .prose :global(h2) { font-size: var(--fs-3); margin: 64px 0 16px; }
   .prose :global(ul) { padding-left: 1.2em; }
   .prose :global(li) { margin-bottom: .6em; }
   .prose :global(a) { color: var(--accent); }

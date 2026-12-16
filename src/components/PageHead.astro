@@ -17,7 +17,7 @@ const { lead, image, alt = '', pos = '50% 50%' } = Astro.props;
   .ph { padding-block: clamp(56px, 9vw, 120px) clamp(32px, 5vw, 64px); display: grid; gap: 24px; }
   .ph.has-pic { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
   .ph-text { display: grid; gap: 24px; }
-  h1 { font-size: clamp(2.8rem, 6.5vw, 5.6rem); line-height: 1; letter-spacing: -.03em; max-width: 16ch; }
+  h1 { font-size: var(--fs-1); line-height: 1; letter-spacing: -.03em; max-width: 16ch; }
   .lead { margin: 0; }
   .ph :global(.ph-photo) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
   @media (max-width: 860px) {
