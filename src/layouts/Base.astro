@@ -113,6 +113,9 @@ const ld = page === 'home' && {
     </div>
   </footer>
   <script>
+    // iOS Safari shows :active only when a touch listener exists, so presses light up on touch-down.
+    document.addEventListener('touchstart', () => {}, { passive: true });
+
     // The parts of each section rise in as they enter; parts that enter together follow one another.
     // The class is added here, so without script (or with reduced motion) nothing is hidden.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -232,12 +235,20 @@ const ld = page === 'home' && {
   }
   /* instant feedback on press */
   .btn:active, .mast-menu:active { transform: scale(.97); transition: transform var(--dur-fast) ease-out; }
+  /* every other control answers the touch-down too; no transition, so it lights at once */
+  :is(.link, .lang, .mast-name, .mast-nav a, .menu-panel a:not(.btn), .footer a, .faq summary):active { opacity: .6; }
 
   .skip { position: absolute; inset-block-start: 1rem; inset-inline-start: 1rem; z-index: 200; background: var(--wall); padding: .6rem 1rem; }
   .skip:not(:focus-visible) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; padding: 0; }
 
   /* masthead: a plain bar in the page colour */
   .masthead { position: sticky; inset-block-start: 0; z-index: 50; background: var(--wall); }
+  /* scroll edge: a soft shadow appears only once content passes under the bar, no hard divider */
+  @supports (animation-timeline: scroll()) {
+    /* the timeline goes through a variable: the minifier folds a plain one into the `animation` shorthand, which Chrome rejects */
+    .masthead { --tl: scroll(); animation: edge linear both; animation-timeline: var(--tl); animation-range: 0 64px; }
+    @keyframes edge { from { box-shadow: 0 0 0 transparent; } to { box-shadow: 0 10px 24px -18px color-mix(in oklch, var(--ink) 40%, transparent); } }
+  }
   .mast-row { display: flex; align-items: center; gap: clamp(8px, 3vw, 24px); min-height: var(--mast-h); }
   .mast-name { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font: 600 var(--fs-body)/1 var(--text); letter-spacing: -.01em; text-decoration: none; margin-inline-end: auto; }
   .mast-nav { display: none; gap: clamp(16px, 2.2vw, 32px); font-size: var(--fs-small); }
@@ -291,7 +302,7 @@ const ld = page === 'home' && {
     @keyframes rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
     /* the city picture settles as it scrolls through */
     @supports (animation-timeline: view()) {
-      main > figure img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+      main > figure img { --tl: view(); animation: settle linear both; animation-timeline: var(--tl); animation-range: entry 0% exit 100%; }
       @keyframes settle { from { scale: 1.12; } to { scale: 1; } }
       main > figure picture { display: block; overflow: hidden; }
     }
