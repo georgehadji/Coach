@@ -23,7 +23,8 @@ export const site = {
 
 // Τιμές και Stripe Payment Links. Τα κείμενα κάθε πακέτου είναι στο i18n.ts, με την ίδια σειρά.
 export const packages = [
-  { price: '90 €', stripeLink: '' },
-  { price: '540 €', stripeLink: '', featured: true },
-  { price: '960 €', stripeLink: '' },
+// sessions: how many 60-minute sessions; weeks: the session weeks on a 24-week calendar.
+  { price: '90 €', stripeLink: '', sessions: 1, weeks: [1] },
+  { price: '540 €', stripeLink: '', featured: true, sessions: 6, weeks: [1, 3, 5, 7, 9, 11] },
+  { price: '960 €', stripeLink: '', sessions: 12, weeks: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23] },
 ];
