@@ -8,10 +8,10 @@ import { POST } from '../api/subscribe.js';
 const env = { BREVO_API_KEY: 'test-key', BREVO_LIST_ID: '3', BREVO_DOI_TEMPLATE_ID: '7' };
 let calls;
 
-const post = (fields) => {
+const post = (fields, headers = {}, e = env) => {
   const body = new FormData();
   for (const [k, v] of Object.entries(fields)) body.set(k, v);
-  return onRequestPost({ request: new Request('https://coach.gr/api/subscribe', { method: 'POST', body }), env });
+  return onRequestPost({ request: new Request('https://coach.gr/api/subscribe', { method: 'POST', body, headers }), env: e });
 };
 
 const mockFetch = (status) => {
@@ -72,4 +72,26 @@ test('Brevo failure returns 502 instead of a fake success', async () => {
   mockFetch(400);
   const res = await post({ email: 'a@b.gr', consent: 'yes' });
   assert.equal(res.status, 502);
+});
+
+test('posts from another site are refused without calling Brevo', async () => {
+  const res = await post({ email: 'a@b.gr', consent: 'yes' }, { origin: 'https://evil.example' });
+  assert.equal(res.status, 403);
+  assert.equal(calls.length, 0);
+});
+
+test('same-origin posts are accepted', async () => {
+  const res = await post({ email: 'a@b.gr', consent: 'yes' }, { origin: 'https://coach.gr', 'sec-fetch-site': 'same-origin' });
+  assert.equal(res.status, 303);
+});
+
+test('markup and control characters are stripped from the name', async () => {
+  await post({ name: '<b>Ελένη</b>\n', email: 'a@b.gr', consent: 'yes' });
+  assert.equal(JSON.parse(calls[0].init.body).attributes.FIRSTNAME, 'bΕλένη/b');
+});
+
+test('missing Brevo settings return 503 without calling Brevo', async () => {
+  const res = await post({ email: 'a@b.gr', consent: 'yes' }, {}, {});
+  assert.equal(res.status, 503);
+  assert.equal(calls.length, 0);
 });

@@ -16,13 +16,15 @@ const canonical = new URL(path, site.url).href;
 const hasAlternate = routes[page].el !== routes[page].en;
 const nav = (['about', 'programs', 'stories', 'contact'] as const).map((k) => [routes[k][lang], t.nav[k]]);
 const year = new Date().getFullYear();
+const ogImage = `${site.url}/${lang === 'en' ? 'og-en' : 'og'}.jpg`;
+const ogAlt = lang === 'en' ? `${site.nameEn}, life & career coach in Athens` : `${site.name}, life & career coach στην Αθήνα`;
 const ld = page === 'home' && {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: `${t.name}, ${t.role}`,
   description,
   url: new URL(routes.home[lang], site.url).href,
-  image: `${site.url}/og.png`,
+  image: ogImage,
   areaServed: 'GR',
   availableLanguage: ['el', 'en'],
   founder: { '@type': 'Person', name: t.name, jobTitle: site.role },
@@ -46,11 +48,19 @@ const ld = page === 'home' && {
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={`${site.url}/og.png`} />
+  <meta property="og:site_name" content={lang === 'en' ? site.nameEn : site.name} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ogAlt} />
   <meta property="og:locale" content={lang === 'el' ? 'el_GR' : 'en_GB'} />
+  {hasAlternate && <meta property="og:locale:alternate" content={lang === 'el' ? 'en_GB' : 'el_GR'} />}
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image:alt" content={ogAlt} />
   <meta name="theme-color" content="#f3f5f7" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap.xml" />
@@ -159,12 +169,15 @@ const ld = page === 'home' && {
     /* six sizes: small, body, lead, 3, 2, 1 (the hero name and the footer close are the page's one display size) */
     --fs-small: .9375rem;
     --fs-body: 1.0625rem;
-    --fs-lead: clamp(1.15rem, 1.5vw, 1.3125rem);
-    --fs-3: clamp(1.5rem, 2.2vw, 1.75rem);
-    --fs-2: clamp(1.75rem, 3.6vw, 2.7rem);
-    --fs-1: clamp(2.8rem, 6.5vw, 5.6rem);
+    --fs-lead: clamp(1.15rem, 1.065rem + .28vw, 1.3125rem);
+    --fs-3: clamp(1.5rem, 1.35rem + .5vw, 1.75rem);
+    --fs-2: clamp(1.75rem, 1.12rem + 2.1vw, 2.7rem);
+    --fs-1: clamp(2.8rem, 1.3rem + 5vw, 5.6rem);
     --pad: clamp(20px, 5vw, 72px);
     --radius: 22px;
+    --radius-m: 16px;
+    --radius-s: 8px;
+    --on-accent: #fff;
     --ease: cubic-bezier(.2, .7, .1, 1); /* entering */
     --ease-in: cubic-bezier(.55, 0, 1, .45); /* leaving */
     --dur-fast: 150ms; /* hover, press */
@@ -203,14 +216,14 @@ const ld = page === 'home' && {
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .8em 1.5em;
-    background: var(--accent); color: #fff; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; cursor: pointer;
     font: 600 var(--fs-body)/1.1 var(--text); text-decoration: none; transition: background var(--dur-fast), transform var(--dur) var(--ease), opacity var(--dur-fast);
   }
   .btn-cta { background: var(--ochre); color: var(--ink); }
   .btn-small { min-height: 44px; padding: .55em 1.1em; font-size: var(--fs-small); }
   .btn[aria-busy='true'] { opacity: .7; cursor: progress; }
-  :where(a.link) { display: inline-flex; align-items: center; min-height: 44px; }
-  :where(p, li, dd) > a.link { display: inline; min-height: 0; }
+  /* standalone text links get a 44px tap height; links inside running text stay inline */
+  :where(a.link:not(:is(p, li, dd) > *)) { display: inline-flex; align-items: center; min-height: 44px; }
   .link { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); }
   @media (hover: hover) {
     .btn:hover { background: var(--accent-2); }
@@ -232,7 +245,7 @@ const ld = page === 'home' && {
   .mast-nav a[aria-current='page'] { border-bottom-color: var(--ink); }
   @media (hover: hover) { .mast-nav a:hover { border-bottom-color: var(--line); } }
   .mast-end { display: flex; align-items: center; gap: clamp(4px, 2vw, 12px); }
-  .lang { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: var(--fs-small); font-weight: 600; text-decoration: none; padding: 0 10px; border-radius: 8px; color: var(--ink-2); }
+  .lang { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: var(--fs-small); font-weight: 600; text-decoration: none; padding: 0 10px; border-radius: var(--radius-s); color: var(--ink-2); }
   @media (hover: hover) { .lang:hover { background: var(--surface); color: var(--ink); } }
   .mast-menu { display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; color: inherit; cursor: pointer; padding: 0 4px; font: 600 var(--fs-small)/1 var(--text); }
   /* the menu is a popover: Esc and a tap outside close it, and it sits above the page */
@@ -258,7 +271,7 @@ const ld = page === 'home' && {
 
   .footer { background: var(--ink); color: var(--wall); padding-block: clamp(64px, 9vw, 120px) 40px; }
   .footer a { color: inherit; }
-  .footer-big { display: inline-block; font: 400 clamp(3rem, 9vw, 8rem)/.95 var(--display); letter-spacing: -.035em; text-decoration: none; margin-bottom: clamp(48px, 7vw, 88px); }
+  .footer-big { display: inline-block; font: 400 clamp(3rem, .45rem + 8.5vw, 8rem)/.95 var(--display); letter-spacing: -.035em; text-decoration: none; margin-bottom: clamp(48px, 7vw, 88px); }
   @media (hover: hover) { .footer-big:hover { color: var(--surface-2); } }
   .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
   .footer-grid p { margin-bottom: .35em; }
@@ -266,6 +279,9 @@ const ld = page === 'home' && {
   .footer-small { max-width: 62ch; font-size: var(--fs-body); color: color-mix(in oklch, var(--wall) 84%, transparent); margin: 0 0 .3em; }
   .footer-first { margin-top: 48px; }
 
+  @media (forced-colors: active) {
+    .panel, .menu-panel, .pkg, .creds div, .channels div, .faq details { border: 1px solid CanvasText; }
+  }
   @media (prefers-contrast: more) {
     :root { --ink-2: #2c3a48; --line: color-mix(in oklch, var(--ink) 45%, transparent); }
   }

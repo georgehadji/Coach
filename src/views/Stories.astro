@@ -9,7 +9,7 @@ const t = copy[lang];
 const s = t.stories;
 ---
 <Base title={s.title} description={s.description} lang={lang} page="stories">
-  <PageHead image={steps} alt={t.home.stepsAlt} pos="50% 25%">{s.heading}</PageHead>
+  <PageHead image={steps} alt={t.home.stepsAlt} top>{s.heading}</PageHead>
 
   <section class="wrap quotes">
     {t.testimonials.map((q) => (
