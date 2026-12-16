@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { testimonials } from '../config';
+---
+<Base title="Μαρτυρίες" description="Τι λένε άνθρωποι που ολοκλήρωσαν πρόγραμμα coaching.">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Μαρτυρίες</p>
+      <h1>Ιστορίες αλλαγής</h1>
+      <p class="lead">Οι μαρτυρίες δημοσιεύονται με τη γραπτή συγκατάθεση των πελατών.</p>
+      <div class="grid-3 list">
+        {testimonials.map((t) => (
+          <figure class="card">
+            <blockquote>«{t.quote}»</blockquote>
+            <figcaption><strong>{t.author}</strong> · {t.role}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="alt center">
+    <div class="narrow">
+      <h2>Η δική σου ιστορία ξεκινά με μια κουβέντα</h2>
+      <a class="btn" href="/epikoinonia">Κλείσε δωρεάν γνωριμία</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list { margin-top: 2rem; }
+  figure { margin: 0; }
+  blockquote { margin: 0 0 1rem; font-family: var(--serif); font-size: 1.08rem; }
+</style>

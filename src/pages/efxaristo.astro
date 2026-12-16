@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+---
+<Base title="Ευχαριστώ" noindex>
+  <section class="center">
+    <div class="narrow">
+      <h1>Καλωσόρισες!</h1>
+      <p class="lead">Η εγγραφή σου επιβεβαιώθηκε. Ο οδηγός σου είναι έτοιμος.</p>
+      <p><a class="btn" href={site.leadMagnet.file} download>Κατέβασε τον οδηγό</a></p>
+      <p>Θέλεις να το συζητήσουμε; Κλείσε μια δωρεάν γνωριμία 20 λεπτών.</p>
+      <a class="btn btn-ghost" href="/epikoinonia">Κλείσε γνωριμία</a>
+    </div>
+  </section>
+</Base>

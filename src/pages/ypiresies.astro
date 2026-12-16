@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { packages } from '../config';
+---
+<Base title="Υπηρεσίες" description="Προγράμματα coaching: μία συνεδρία, 3 μήνες, 6 μήνες. Online, με σχέδιο και υποστήριξη.">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Υπηρεσίες</p>
+      <h1>Προγράμματα coaching</h1>
+      <p class="lead">Όλες οι συνεδρίες γίνονται online. Αν δεν είσαι σίγουρος/η ποιο σου ταιριάζει, ξεκίνα με μια δωρεάν γνωριμία.</p>
+
+      <div class="grid-3 pkgs">
+        {packages.map((p) => (
+          <article class:list={['card', 'pkg', { featured: p.featured }]}>
+            {p.featured && <p class="badge">Το πιο δημοφιλές</p>}
+            <h2>{p.name}</h2>
+            <p class="price">{p.price}</p>
+            <p class="small">{p.duration}</p>
+            <p>{p.forWho}</p>
+            <ul>{p.includes.map((i) => <li>{i}</li>)}</ul>
+            <div class="actions">
+              {p.stripeLink && <a class="btn" href={p.stripeLink} rel="noopener">Αγορά</a>}
+              <a class:list={['btn', { 'btn-ghost': p.stripeLink }]} href="/epikoinonia">Κλείσε γνωριμία</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="small note">Με την αγορά αποδέχεσαι τους <a href="/oroi">όρους παροχής υπηρεσιών</a>. Οι πληρωμές γίνονται με ασφάλεια μέσω Stripe. Δυνατότητα πληρωμής σε δόσεις για τα προγράμματα 3 και 6 μηνών.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pkgs { margin-top: 2.5rem; align-items: stretch; }
+  .pkg { display: flex; flex-direction: column; }
+  .pkg h2 { font-size: 1.4rem; margin-bottom: .3rem; }
+  .pkg ul { padding-left: 1.2em; flex: 1; }
+  .price { font-family: var(--serif); font-size: 1.8rem; margin: 0; }
+  .featured { border: 2px solid var(--accent); }
+  .badge { font-size: .8rem; font-weight: 600; color: var(--accent-dark); text-transform: uppercase; letter-spacing: .06em; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .note { margin-top: 2rem; }
+</style>

@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { site, packages, testimonials } from '../config';
+
+const pains = [
+  'Νιώθεις ότι «κόλλησες» και δεν ξέρεις ποιο είναι το επόμενο βήμα.',
+  'Έχεις πολλές ιδέες αλλά καμία δεν προχωράει μέχρι το τέλος.',
+  'Σκέφτεσαι αλλαγή καριέρας, αλλά ο φόβος σε κρατάει πίσω.',
+  'Τα κάνεις όλα για όλους — και για σένα δεν μένει χρόνος.',
+];
+const steps = [
+  ['Ξεκαθάρισμα', 'Βρίσκουμε τι θέλεις πραγματικά και τι σε σταματάει.'],
+  ['Σχέδιο', 'Μετατρέπουμε τον στόχο σε συγκεκριμένα, μετρήσιμα βήματα.'],
+  ['Εφαρμογή', 'Προχωράς με στήριξη, λογοδοσία και προσαρμογές στην πορεία.'],
+];
+const faq = [
+  ['Πώς γίνονται οι συνεδρίες;', 'Online μέσω Google Meet ή Zoom. Χρειάζεσαι μόνο υπολογιστή ή κινητό και ένα ήσυχο σημείο.'],
+  ['Τι γίνεται στη δωρεάν γνωριμία;', 'Μια κουβέντα 20 λεπτών για να δούμε πού βρίσκεσαι, τι θέλεις και αν ταιριάζουμε. Καμία υποχρέωση.'],
+  ['Είναι το coaching ψυχοθεραπεία;', 'Όχι. Το coaching εστιάζει στο παρόν και στο μέλλον, σε στόχους και δράση. Αν χρειάζεσαι θεραπευτική υποστήριξη, θα σε κατευθύνω σε ειδικό.'],
+  ['Μπορώ να πληρώσω σε δόσεις;', 'Ναι, για τα προγράμματα 3 και 6 μηνών. Ρώτα στη γνωριμία.'],
+];
+---
+<Base title="Αρχική">
+  <section class="hero">
+    <div class="wrap grid-2">
+      <div>
+        <p class="eyebrow">{site.role}</p>
+        <h1>{site.tagline}</h1>
+        <p class="lead">Βοηθάω επαγγελματίες που νιώθουν ότι αξίζουν περισσότερα να βρουν κατεύθυνση και να κάνουν το επόμενο βήμα με σιγουριά.</p>
+        <p class="cta-row">
+          <a class="btn" href="/epikoinonia">Κλείσε δωρεάν γνωριμία</a>
+          <a class="btn btn-ghost" href="/ypiresies">Δες τα προγράμματα</a>
+        </p>
+        <p class="small">20 λεπτά · online · χωρίς υποχρέωση</p>
+      </div>
+      <div class="photo" role="img" aria-label="Φωτογραφία του coach (προσθέστε στο public/images)">Φωτογραφία</div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Είναι για σένα αν…</h2>
+      <ul class="pains">{pains.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Η μέθοδος</p>
+      <h2>Τρία βήματα, ένα σταθερό σχέδιο</h2>
+      <ol class="grid-3 steps">
+        {steps.map(([t, d], i) => (
+          <li class="card"><span class="num">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Συνεργασία</p>
+      <h2>Βρες το πρόγραμμα που σου ταιριάζει</h2>
+      <div class="grid-3">
+        {packages.map((p) => (
+          <div class="card">
+            <h3>{p.name}</h3>
+            <p class="small">{p.duration}</p>
+            <p>{p.forWho}</p>
+          </div>
+        ))}
+      </div>
+      <p class="center" style="margin-top:2rem"><a class="btn btn-ghost" href="/ypiresies">Λεπτομέρειες και τιμές</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Τι λένε όσοι δούλεψαν μαζί μου</h2>
+      <div class="grid-3">
+        {testimonials.map((t) => (
+          <figure class="card quote">
+            <blockquote>«{t.quote}»</blockquote>
+            <figcaption><strong>{t.author}</strong> · {t.role}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap grid-2">
+      <div>
+        <h2>Ξεκίνα από σήμερα, δωρεάν</h2>
+        <p>Κάθε εβδομάδα στέλνω ένα σύντομο email με μία ιδέα και μία άσκηση για να προχωράς. Χωρίς spam.</p>
+      </div>
+      <NewsletterForm />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid-2">
+      <div class="photo small-photo" role="img" aria-label="Φωτογραφία του coach">Φωτογραφία</div>
+      <div>
+        <p class="eyebrow">Ποιος είμαι</p>
+        <h2>Γεια, είμαι {site.name}</h2>
+        <p>[ΣΥΜΠΛΗΡΩΣΤΕ] Δύο-τρεις προτάσεις: η διαδρομή σου, γιατί έγινες coach, η πιστοποίηση (π.χ. ICF) και σε ποιους ανθρώπους κάνεις τη μεγαλύτερη διαφορά.</p>
+        <a href="/sxetika">Η ιστορία μου →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="narrow">
+      <h2>Συχνές ερωτήσεις</h2>
+      {faq.map(([q, a]) => (
+        <details class="faq"><summary>{q}</summary><p>{a}</p></details>
+      ))}
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="narrow">
+      <h2>Το επόμενο βήμα είναι μια κουβέντα</h2>
+      <p class="lead">20 λεπτά για να δούμε μαζί πού θέλεις να πας.</p>
+      <a class="btn" href="/epikoinonia">Κλείσε δωρεάν γνωριμία</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: clamp(2.5rem, 6vw, 5rem); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 .75rem; }
+  .photo { aspect-ratio: 4 / 5; background: var(--sand); border-radius: 24px; display: grid; place-items: center; color: var(--ink-soft); }
+  .small-photo { aspect-ratio: 1; max-width: 420px; }
+  .pains { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); list-style: none; padding: 0; margin: 0; }
+  .pains li { background: var(--surface); border-left: 4px solid var(--accent); padding: 1.1rem 1.25rem; border-radius: 8px; }
+  .steps { list-style: none; padding: 0; margin: 0; }
+  .num { font-family: var(--serif); font-size: 2.2rem; color: var(--accent); display: block; line-height: 1; margin-bottom: .5rem; }
+  .quote { margin: 0; }
+  .quote blockquote { margin: 0 0 1rem; font-family: var(--serif); font-size: 1.08rem; }
+  .faq { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { margin: .75rem 0 0; }
+</style>

@@ -1,0 +1,27 @@
+---
+import { site } from '../config';
+---
+<form class="nl card" method="post" action="/api/subscribe">
+  <p class="eyebrow">Δωρεάν οδηγός</p>
+  <h3>{site.leadMagnet.title}</h3>
+  <p class="small">Γράψου στο newsletter και κατέβασέ τον αμέσως μετά την επιβεβαίωση του email σου.</p>
+  <label>Όνομα <input name="name" autocomplete="given-name" maxlength="100" /></label>
+  <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+  <!-- honeypot: κρυφό πεδίο για bots -->
+  <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+  <label class="consent">
+    <input type="checkbox" name="consent" value="yes" required />
+    <span>Συμφωνώ να λαμβάνω το newsletter. Μπορώ να διαγραφώ οποιαδήποτε στιγμή. <a href="/aporrito">Πολιτική απορρήτου</a></span>
+  </label>
+  <button class="btn" type="submit">Θέλω τον οδηγό</button>
+</form>
+
+<style>
+  .nl { display: grid; gap: .9rem; max-width: 480px; }
+  .nl h3 { margin: 0; }
+  label { display: grid; gap: .3rem; font-weight: 500; }
+  input:not([type='checkbox']) { font: inherit; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .consent { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; font-size: .92rem; }
+  .consent input { margin-top: .3rem; width: 1.1rem; height: 1.1rem; flex: none; }
+  .hp { position: absolute; left: -9999px; }
+</style>

@@ -1,0 +1,62 @@
+// Tests for functions/api/subscribe.js (newsletter signup → Brevo double opt-in).
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { onRequestPost } from '../functions/api/subscribe.js';
+
+const env = { BREVO_API_KEY: 'test-key', BREVO_LIST_ID: '3', BREVO_DOI_TEMPLATE_ID: '7' };
+let calls;
+
+const post = (fields) => {
+  const body = new FormData();
+  for (const [k, v] of Object.entries(fields)) body.set(k, v);
+  return onRequestPost({ request: new Request('https://coach.gr/api/subscribe', { method: 'POST', body }), env });
+};
+
+const mockFetch = (status) => {
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url, init });
+    return new Response(status === 201 ? null : 'err', { status });
+  };
+};
+
+beforeEach(() => { calls = []; mockFetch(201); });
+
+test('valid signup calls Brevo double opt-in and redirects to check-email page', async () => {
+  const res = await post({ name: 'Ελένη', email: ' Eleni@Example.gr ', consent: 'yes' });
+  assert.equal(res.status, 303);
+  assert.equal(res.headers.get('location'), 'https://coach.gr/elegxe-email');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, 'https://api.brevo.com/v3/contacts/doubleOptinConfirmation');
+  assert.equal(calls[0].init.headers['api-key'], 'test-key');
+  assert.deepEqual(JSON.parse(calls[0].init.body), {
+    email: 'eleni@example.gr',
+    attributes: { FIRSTNAME: 'Ελένη' },
+    includeListIds: [3],
+    templateId: 7,
+    redirectionUrl: 'https://coach.gr/efxaristo',
+  });
+});
+
+test('missing consent is rejected without calling Brevo', async () => {
+  const res = await post({ email: 'a@b.gr' });
+  assert.equal(res.status, 400);
+  assert.equal(calls.length, 0);
+});
+
+test('invalid email is rejected without calling Brevo', async () => {
+  const res = await post({ email: 'not-an-email', consent: 'yes' });
+  assert.equal(res.status, 400);
+  assert.equal(calls.length, 0);
+});
+
+test('honeypot submissions get a fake success and never reach Brevo', async () => {
+  const res = await post({ email: 'bot@spam.com', consent: 'yes', website: 'http://spam' });
+  assert.equal(res.status, 303);
+  assert.equal(calls.length, 0);
+});
+
+test('Brevo failure returns 502 instead of a fake success', async () => {
+  mockFetch(400);
+  const res = await post({ email: 'a@b.gr', consent: 'yes' });
+  assert.equal(res.status, 502);
+});

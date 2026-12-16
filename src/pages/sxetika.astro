@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { site } from '../config';
+const values = [
+  ['Ειλικρίνεια', 'Λέω αυτό που βλέπω, με σεβασμό.'],
+  ['Δράση', 'Κάθε συνεδρία τελειώνει με ένα συγκεκριμένο βήμα.'],
+  ['Εμπιστευτικότητα', 'Ό,τι λέγεται στις συνεδρίες μένει εκεί.'],
+];
+---
+<Base title="Σχετικά" description={`Η ιστορία και η προσέγγιση του/της ${site.name}.`}>
+  <section>
+    <div class="wrap grid-2">
+      <div class="photo" role="img" aria-label="Φωτογραφία του coach">Φωτογραφία</div>
+      <div>
+        <p class="eyebrow">Σχετικά με εμένα</p>
+        <h1>Γεια, είμαι {site.name}</h1>
+        <p class="lead">[ΣΥΜΠΛΗΡΩΣΤΕ] Μία πρόταση που συνοψίζει ποιος είσαι και ποιους βοηθάς.</p>
+        <p>[ΣΥΜΠΛΗΡΩΣΤΕ] Η διαδρομή σου: τι έκανες πριν, ποια στιγμή σε έφερε στο coaching, τι έμαθες από τη δική σου αλλαγή.</p>
+        <p>[ΣΥΜΠΛΗΡΩΣΤΕ] Γιατί κάνεις αυτή τη δουλειά και τι αλλάζει για τους ανθρώπους που δουλεύουν μαζί σου.</p>
+        <a class="btn" href="/epikoinonia">Κλείσε δωρεάν γνωριμία</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Πιστοποιήσεις & εμπειρία</h2>
+      <ul class="creds">
+        <li>[ΣΥΜΠΛΗΡΩΣΤΕ] Πιστοποίηση (π.χ. ICF ACC/PCC)</li>
+        <li>[ΣΥΜΠΛΗΡΩΣΤΕ] Σπουδές</li>
+        <li>[ΣΥΜΠΛΗΡΩΣΤΕ] Ώρες coaching / αριθμός πελατών</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Πώς δουλεύω</h2>
+      <div class="grid-3">
+        {values.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap grid-2">
+      <div><h2>Μείνε σε επαφή</h2><p>Ένα email την εβδομάδα με ιδέες και ασκήσεις.</p></div>
+      <NewsletterForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .photo { aspect-ratio: 4 / 5; background: var(--sand); border-radius: 24px; display: grid; place-items: center; color: var(--ink-soft); }
+  .creds { display: grid; gap: .5rem; padding-left: 1.2em; }
+</style>
