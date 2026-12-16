@@ -33,7 +33,6 @@ const el = {
     privacy: 'Πολιτική απορρήτου',
     terms: 'Όροι',
     disclaimer: 'Το coaching δεν αποτελεί ψυχοθεραπεία ούτε ιατρική ή νομική συμβουλή.',
-    concept: 'Concept project για portfolio. Ο coach, τα στοιχεία επικοινωνίας, οι τιμές και οι μαρτυρίες είναι φανταστικά.',
   },
   form: {
     title: '5 ερωτήσεις για τον επόμενο στόχο σου',
@@ -195,7 +194,6 @@ const en: typeof el = {
     privacy: 'Privacy policy',
     terms: 'Terms',
     disclaimer: 'Coaching is not psychotherapy, nor medical or legal advice.',
-    concept: 'Concept project for a portfolio. The coach, contact details, prices and testimonials are fictional.',
   },
   form: {
     title: '5 questions for your next goal',

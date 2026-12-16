@@ -100,7 +100,6 @@ const ld = page === 'home' && {
         </div>
       </div>
       <p class="footer-small footer-first">{t.footer.disclaimer}</p>
-      {site.demo && <p class="footer-small footer-concept">{t.footer.concept}</p>}
       <p class="footer-small">© {year} {t.name}</p>
       <p class="footer-small">{lang === 'en' ? 'Design and development' : 'Σχεδιασμός και ανάπτυξη'}: <a href="https://polytonik.co/el/?utm_source=coach&utm_medium=footer&utm_campaign=polytonik&utm_content=site-credit">Polytonik</a></p>
     </div>
@@ -231,7 +230,6 @@ const ld = page === 'home' && {
   .footer-name { font: 500 1.4rem/1.2 var(--display); }
   .footer-small { max-width: 62ch; font-size: 1rem; color: rgba(243, 245, 247, .84); margin: 0 0 .3em; }
   .footer-first { margin-top: 48px; }
-  .footer-concept { color: var(--surface-2); }
 
   @media (prefers-contrast: more) {
     :root { --ink-2: #2c3a48; --line: rgba(28, 38, 50, .45); }
