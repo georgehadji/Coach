@@ -76,7 +76,7 @@ const pics = { steps, facade, alley, terrace };
   /* masthead: photographs and flat colour butted together, no gaps */
   .hero { padding-block-start: clamp(16px, 3vw, 32px); }
   .mosaic {
-    display: grid; height: clamp(260px, 38svh, 340px); border-radius: var(--radius); overflow: clip;
+    display: grid; height: clamp(180px, 28svh, 340px); border-radius: var(--radius); overflow: clip;
     grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr;
     grid-template-areas: 'steps steps ochre' 'blue pale alley';
   }
@@ -101,7 +101,7 @@ const pics = { steps, facade, alley, terrace };
     .m-ink { display: block; }
   }
 
-  .head { padding-block: clamp(40px, 7vw, 110px) clamp(56px, 8vw, 120px); align-items: start; }
+  .head { padding-block: clamp(28px, 7vw, 110px) clamp(56px, 8vw, 120px); align-items: start; }
   h1 { font-size: clamp(3rem, 1.2rem + 6.4vw, 7.6rem); line-height: .9; letter-spacing: -.045em; }
   .line { display: block; overflow: clip; padding-block-end: .08em; }
   .line > span { display: block; }
@@ -129,7 +129,7 @@ const pics = { steps, facade, alley, terrace };
   /* the close inverts the page: paper type on ink-blue, the title echoing the masthead */
   .close { background: var(--accent-2); color: var(--on-accent); }
   .close-in { min-height: 80svh; display: grid; align-content: space-between; gap: 48px; padding-block: clamp(64px, 9vw, 120px) 40px; }
-  .close h2 { font-size: clamp(2.6rem, .8rem + 6vw, 7rem); line-height: .92; letter-spacing: -.045em; max-width: 16ch; }
+  .close h2 { font-size: clamp(2rem, .8rem + 6vw, 7rem); line-height: .92; letter-spacing: -.045em; max-width: 16ch; }
   .close-foot { display: grid; gap: 20px; }
   .close-foot p { margin: 0; font-size: var(--fs-lead); }
   .close-foot .btn { justify-content: center; min-height: 56px; }

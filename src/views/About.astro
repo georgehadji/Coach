@@ -102,14 +102,14 @@ const story = a.story.map((p) => p.split('==').map((text, i) => ({ text, hl: i %
   .band { background: var(--surface-2); padding: 28px var(--edge); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
   .band p { margin: 0; max-width: 40ch; font-size: var(--fs-lead); line-height: 1.4; }
   @media (width <= 860px) {
-    .field { padding-top: 6svh; min-height: 0; padding-bottom: 30vw; }
+    .field { padding-top: 6svh; min-height: 0; padding-bottom: 40vw; }
     h1 { font-size: 14vw; max-width: none; }
     .scrap { width: 40vw; right: -4vw; translate: 0 30%; }
     .band { padding-top: calc(16vw + 20px); }
     .band .btn { width: 100%; }
   }
   @media (width <= 600px) {
-    .field { padding-bottom: 46vw; }
+    .field { padding-bottom: 58vw; }
     h1 { font-size: 19vw; }
     .scrap { width: 58vw; right: -6vw; }
     .band { padding-top: calc(24vw + 20px); }
@@ -132,7 +132,7 @@ const story = a.story.map((p) => p.split('==').map((text, i) => ({ text, hl: i %
   /* the CV as a table, with the switch between paper and words */
   .cv { padding-bottom: clamp(96px, 12vw, 180px); }
   .cv-top { display: grid; gap: 32px; align-items: end; }
-  .stepped { font-size: clamp(2.6rem, 1rem + 5vw, 5.6rem); line-height: .95; letter-spacing: -.035em; }
+  .stepped { font-size: clamp(2.1rem, 1rem + 5vw, 5.6rem); line-height: .95; letter-spacing: -.035em; }
   .cv-top :global(.cv-pic) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); }
   @media (width > 860px) { .cv-top { grid-template-columns: 7fr 5fr; } }
   .modes { border: 0; margin: 48px 0 24px; padding: 4px; display: inline-flex; gap: 4px; background: var(--surface); border-radius: 999px; }

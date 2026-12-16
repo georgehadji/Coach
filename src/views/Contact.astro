@@ -142,8 +142,10 @@ const [user, domain] = site.email.split('@');
   /* first chapter: the sentence, then the title at full size, then the action */
   .hero-side { gap: 28px; max-width: none; }
   .lead { font-size: var(--fs-lead); max-width: 34ch; }
-  h1 { font-size: clamp(2.8rem, 1rem + 4.6vw, 5.8rem); line-height: .92; letter-spacing: -.045em; }
+  h1 { font-size: clamp(2.25rem, 1rem + 4.6vw, 5rem); line-height: .92; letter-spacing: -.045em; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  /* phone: the title comes before the sentence and the picture is shorter, so the title is on the first screen */
+  @media (width <= 860px) { .hero-side h1 { order: -1; } .hero .stage :global(img) { height: 30svh; } }
   @media (width > 860px) { .hero-side { min-height: calc(100svh - var(--mast-h) - 40px - 2 * clamp(24px, 4vw, 64px)); align-content: center; } }
 
   /* the twenty minutes, printed as an itinerary slip with a cut bottom edge */
@@ -177,7 +179,7 @@ const [user, domain] = site.email.split('@');
   .write-top h2 { font: 400 var(--fs-lead)/1.4 var(--text); max-width: 26ch; }
   .write-top :global(.write-pic) { width: clamp(96px, 16vw, 220px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-m); flex: none; }
   .address {
-    align-self: end; font: 400 clamp(2.6rem, .6rem + 8.4vw, 8.6rem)/1 var(--display); letter-spacing: -.045em;
+    align-self: end; font: 400 clamp(1.6rem, 9.4vw, 8.6rem)/1 var(--display); letter-spacing: -.045em;
     text-decoration: none; overflow-wrap: anywhere; transition: color var(--dur-fast) ease-out;
   }
   @media (hover: hover) { .address:hover { color: var(--ochre); } }
