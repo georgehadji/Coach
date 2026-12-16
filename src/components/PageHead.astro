@@ -1,0 +1,20 @@
+---
+// Editorial page opener: section number, kicker, large title (slot) and lead.
+interface Props { no: string; kicker: string; lead?: string }
+const { no, kicker, lead } = Astro.props;
+---
+<header class="ph pad grid">
+  <p class="ph-no kicker load"><span class="rust">№ {no}</span><br />{kicker}</p>
+  <h1 class="ph-title display-l lines"><slot /></h1>
+  {lead && <p class="ph-lead lead load" style="--i:2">{lead}</p>}
+</header>
+
+<style>
+  .ph { padding-block: clamp(56px, 9vw, 120px) clamp(48px, 7vw, 96px); row-gap: 32px; border-bottom: 1px solid var(--rule); }
+  .ph-no { grid-column: 1 / 3; border-top: 2px solid var(--rust); padding-top: 12px; align-self: start; }
+  .ph-title { grid-column: 3 / 13; }
+  .ph-lead { grid-column: 7 / 13; margin: 0; }
+  @media (max-width: 900px) {
+    .ph-no, .ph-title, .ph-lead { grid-column: 1 / -1; }
+  }
+</style>

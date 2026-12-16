@@ -1,33 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { site } from '../config';
 const calLink = site.calLink;
+const channels = [
+  ['Email', site.email, `mailto:${site.email}`],
+  ['Τηλέφωνο', site.phone, `tel:${site.phone.replace(/\s/g, '')}`],
+  ['WhatsApp', 'Στείλε μήνυμα', `https://wa.me/${site.whatsapp}`],
+  ['Instagram', 'Ακολούθησε', site.social.instagram],
+];
 ---
 <Base title="Επικοινωνία" description="Κλείσε δωρεάν γνωριμία 20 λεπτών ή στείλε μήνυμα.">
-  <section>
-    <div class="wrap">
-      <p class="eyebrow">Επικοινωνία</p>
-      <h1>Κλείσε δωρεάν γνωριμία</h1>
-      <p class="lead">20 λεπτά online για να δούμε πού βρίσκεσαι, πού θέλεις να πας και αν μπορώ να βοηθήσω. Χωρίς υποχρέωση.</p>
+  <PageHead no="08" kicker="Επικοινωνία" lead="20 λεπτά online για να δούμε πού βρίσκεσαι, πού θέλεις να πας και αν μπορώ να βοηθήσω. Χωρίς υποχρέωση.">
+    <span class="l" style="--i:0"><span>Κλείσε δωρεάν</span></span>
+    <span class="l" style="--i:1"><span><em>γνωριμία.</em></span></span>
+  </PageHead>
 
-      <div id="cal" class="cal-box card">
-        <p>Το ημερολόγιο κρατήσεων παρέχεται από το Cal.com. Φορτώνει μόνο αν το ζητήσεις (<a href="/aporrito">απόρρητο</a>).</p>
-        <button class="btn" id="load-cal" type="button">Εμφάνιση διαθέσιμων ωρών</button>
-        <p class="small"><a href={`https://cal.com/${calLink}`} target="_blank" rel="noopener">Ή άνοιξε το ημερολόγιο σε νέα καρτέλα</a></p>
-      </div>
-
-      <div class="grid-3 other">
-        <div class="card"><h2>Email</h2><p><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
-        <div class="card"><h2>Τηλέφωνο</h2><p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p></div>
-        <div class="card"><h2>WhatsApp</h2><p><a href={`https://wa.me/${site.whatsapp}`} rel="noopener">Στείλε μήνυμα</a></p></div>
-      </div>
+  <section class="section pad grid contact">
+    <div id="cal" class="cal reveal">
+      <p class="kicker rust">Ημερολόγιο</p>
+      <p class="cal-h">Διάλεξε ημέρα και ώρα.</p>
+      <p class="cal-note">Το ημερολόγιο κρατήσεων παρέχεται από το Cal.com και φορτώνει μόνο αν το ζητήσεις (<a href="/aporrito">απόρρητο</a>).</p>
+      <button class="btn" id="load-cal" type="button">Εμφάνιση διαθέσιμων ωρών <span aria-hidden="true">→</span></button>
+      <a class="btn-line" href={`https://cal.com/${calLink}`} target="_blank" rel="noopener">Άνοιγμα σε νέα καρτέλα</a>
     </div>
+
+    <ul class="channels">
+      {channels.map(([k, v, href], i) => (
+        <li class="reveal" style={`--d:${i * 0.06}s`}>
+          <a href={href} rel="noopener">
+            <span class="kicker">{k}</span>
+            <span class="v">{v}</span>
+            <span class="arr" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 </Base>
 
 <script is:inline define:vars={{ calLink }}>
   document.getElementById('load-cal').addEventListener('click', () => {
-    // Επίσημο embed snippet του Cal.com
+    // Official Cal.com embed snippet
     (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
     Cal('init', { origin: 'https://cal.com' });
     const box = document.getElementById('cal');
@@ -38,7 +52,16 @@ const calLink = site.calLink;
 </script>
 
 <style>
-  .cal-box { margin: 2rem 0 3rem; display: grid; gap: .75rem; justify-items: start; }
-  .cal-box.loaded { padding: 0; min-height: 640px; overflow: auto; display: block; }
-  .other h2 { font-size: 1.15rem; }
+  .contact { row-gap: 48px; align-items: start; }
+  .cal { grid-column: 1 / 8; border: 1px solid var(--rule); padding: clamp(28px, 4vw, 56px); display: grid; gap: 20px; justify-items: start; background: var(--paper-2); }
+  .cal.loaded { padding: 0; min-height: 680px; display: block; overflow: auto; background: #fff; }
+  .cal-h { font: 500 clamp(2rem, 3.4vw, 3rem)/1 var(--display); letter-spacing: -.03em; margin: 0; }
+  .cal-note { color: var(--ink-2); max-width: 46ch; margin: 0; }
+  .channels { grid-column: 9 / 13; list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+  .channels a { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 22px 0; border-bottom: 1px solid var(--rule-soft); text-decoration: none; transition: color .3s, padding .45s var(--ease); }
+  .channels a:hover { color: var(--rust); padding-left: 10px; }
+  .channels .kicker { color: var(--ink-2); grid-column: 1; }
+  .channels .v { font: 500 1.4rem/1.2 var(--display); grid-column: 1; word-break: break-word; }
+  .arr { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: 1.4rem; }
+  @media (max-width: 900px) { .cal, .channels { grid-column: 1 / -1; } }
 </style>

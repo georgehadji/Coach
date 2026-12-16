@@ -1,7 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Portrait from '../components/Portrait.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { site } from '../config';
+
+const [first, ...rest] = site.name.split(' ');
+const creds = [
+  ['Πιστοποίηση', '[ΣΥΜΠΛΗΡΩΣΤΕ] π.χ. ICF ACC / PCC'],
+  ['Σπουδές', '[ΣΥΜΠΛΗΡΩΣΤΕ]'],
+  ['Εμπειρία', '[ΣΥΜΠΛΗΡΩΣΤΕ] ώρες coaching · πελάτες'],
+  ['Γλώσσες', 'Ελληνικά · Αγγλικά'],
+];
 const values = [
   ['Ειλικρίνεια', 'Λέω αυτό που βλέπω, με σεβασμό.'],
   ['Δράση', 'Κάθε συνεδρία τελειώνει με ένα συγκεκριμένο βήμα.'],
@@ -9,49 +19,72 @@ const values = [
 ];
 ---
 <Base title="Σχετικά" description={`${site.name}, ${site.role}: η ιστορία και η προσέγγισή μου.`}>
-  <section>
-    <div class="wrap grid-2">
-      <div class="photo" role="img" aria-label="Φωτογραφία του coach">Φωτογραφία</div>
-      <div>
-        <p class="eyebrow">Σχετικά με εμένα</p>
-        <h1>Γεια, είμαι {site.name}</h1>
-        <p class="lead">[ΣΥΜΠΛΗΡΩΣΤΕ] Μία πρόταση που συνοψίζει ποιος είσαι και ποιους βοηθάς.</p>
-        <p>[ΣΥΜΠΛΗΡΩΣΤΕ] Η διαδρομή σου: τι έκανες πριν, ποια στιγμή σε έφερε στο coaching, τι έμαθες από τη δική σου αλλαγή.</p>
-        <p>[ΣΥΜΠΛΗΡΩΣΤΕ] Γιατί κάνεις αυτή τη δουλειά και τι αλλάζει για τους ανθρώπους που δουλεύουν μαζί σου.</p>
-        <a class="btn" href="/epikoinonia">Κλείσε δωρεάν γνωριμία</a>
-      </div>
+  <PageHead no="02" kicker="Σχετικά" lead="[ΣΥΜΠΛΗΡΩΣΤΕ] Μία πρόταση που συνοψίζει ποιος είσαι και ποιους βοηθάς.">
+    <span class="l" style="--i:0"><span>{first}</span></span>
+    <span class="l" style="--i:1"><span><em>{rest.join(' ')}</em></span></span>
+  </PageHead>
+
+  <section class="section pad grid story">
+    <Portrait class="story-photo reveal" ratio="3 / 4" />
+    <div class="story-text reveal" style="--d:.1s">
+      <p class="dropcap">[ΣΥΜΠΛΗΡΩΣΤΕ] Η διαδρομή: τι έκανες πριν, ποια στιγμή σε έφερε στο coaching, τι έμαθες από τη δική σου αλλαγή. Γράψε όπως μιλάς — σε πρώτο πρόσωπο, απλά και αληθινά.</p>
+      <p>[ΣΥΜΠΛΗΡΩΣΤΕ] Γιατί κάνεις αυτή τη δουλειά και τι αλλάζει για τους ανθρώπους που δουλεύουν μαζί σου. Ένα συγκεκριμένο παράδειγμα αξίζει περισσότερο από δέκα επίθετα.</p>
+      <p class="pull">«Δεν δίνω απαντήσεις. Κάνω τις ερωτήσεις που σε φέρνουν σε αυτές.»</p>
+      <a class="btn" href="/epikoinonia">Κλείσε δωρεάν γνωριμία <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <section class="alt">
-    <div class="wrap">
-      <h2>Πιστοποιήσεις & εμπειρία</h2>
-      <ul class="creds">
-        <li>[ΣΥΜΠΛΗΡΩΣΤΕ] Πιστοποίηση (π.χ. ICF ACC/PCC)</li>
-        <li>[ΣΥΜΠΛΗΡΩΣΤΕ] Σπουδές</li>
-        <li>[ΣΥΜΠΛΗΡΩΣΤΕ] Ώρες coaching / αριθμός πελατών</li>
-      </ul>
-    </div>
+  <section class="pad grid creds-wrap rule-top section">
+    <p class="kicker side reveal"><span class="rust">Βιογραφικό</span><br />Σε αριθμούς</p>
+    <dl class="creds">
+      {creds.map(([k, v], i) => (
+        <div class="reveal" style={`--d:${i * 0.06}s`}><dt class="kicker">{k}</dt><dd>{v}</dd></div>
+      ))}
+    </dl>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2>Πώς δουλεύω</h2>
-      <div class="grid-3">
-        {values.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
-      </div>
-    </div>
+  <section class="values rule-top">
+    <ol>
+      {values.map(([t, d], i) => (
+        <li class="reveal" style={`--d:${i * 0.1}s`}>
+          <p class="kicker rust">0{i + 1}</p>
+          <h2>{t}</h2>
+          <p>{d}</p>
+        </li>
+      ))}
+    </ol>
   </section>
 
-  <section class="alt">
-    <div class="wrap grid-2">
-      <div><h2>Μείνε σε επαφή</h2><p>Ένα email την εβδομάδα με ιδέες και ασκήσεις.</p></div>
-      <NewsletterForm />
-    </div>
+  <section class="section pad grid nl-wrap">
+    <h2 class="display-m nl-h reveal">Μείνε σε <em>επαφή.</em></h2>
+    <div class="nl-f reveal" style="--d:.1s"><NewsletterForm /></div>
   </section>
 </Base>
 
 <style>
-  .photo { aspect-ratio: 4 / 5; background: var(--sand); border-radius: 24px; display: grid; place-items: center; color: var(--ink-soft); }
-  .creds { display: grid; gap: .5rem; padding-left: 1.2em; }
+  .story { row-gap: 48px; align-items: start; }
+  .story :global(.story-photo) { grid-column: 1 / 6; position: sticky; top: 100px; }
+  .story-text { grid-column: 7 / 12; font-size: 1.15rem; line-height: 1.75; }
+  .dropcap::first-letter { float: left; font: 500 5.2em/.8 var(--display); margin: .08em .12em 0 0; color: var(--rust); }
+  .pull { font: italic 400 clamp(1.6rem, 2.6vw, 2.3rem)/1.2 var(--display); letter-spacing: -.015em; border-left: 2px solid var(--rust); padding-left: 24px; margin: 40px 0; }
+  .side { grid-column: 1 / 3; border-top: 2px solid var(--rust); padding-top: 12px; align-self: start; }
+  .creds { grid-column: 4 / 13; margin: 0; border-top: 1px solid var(--rule); }
+  .creds div { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--rule-soft); align-items: baseline; }
+  .creds dt { color: var(--ink-2); }
+  .creds dd { margin: 0; font: 400 clamp(1.2rem, 2vw, 1.6rem)/1.3 var(--display); }
+  .values ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
+  .values li { padding: 40px var(--pad) 56px; border-right: 1px solid var(--rule); }
+  .values li:last-child { border-right: 0; }
+  .values h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin: 14px 0; }
+  .values li p:last-child { color: var(--ink-2); margin: 0; }
+  .nl-wrap { row-gap: 32px; align-items: end; }
+  .nl-h { grid-column: 1 / 6; }
+  .nl-f { grid-column: 7 / 13; }
+  @media (max-width: 900px) {
+    .story :global(.story-photo), .story-text, .side, .creds, .nl-h, .nl-f { grid-column: 1 / -1; }
+    .story :global(.story-photo) { position: static; max-width: 420px; }
+    .creds div { grid-template-columns: 1fr; gap: 6px; }
+    .values ol { grid-template-columns: 1fr; }
+    .values li { border-right: 0; border-bottom: 1px solid var(--rule); }
+  }
 </style>

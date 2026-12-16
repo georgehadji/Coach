@@ -1,33 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { testimonials } from '../config';
 ---
 <Base title="Μαρτυρίες" description="Τι λένε άνθρωποι που ολοκλήρωσαν πρόγραμμα coaching.">
-  <section>
-    <div class="wrap">
-      <p class="eyebrow">Μαρτυρίες</p>
-      <h1>Ιστορίες αλλαγής</h1>
-      <p class="lead">Οι μαρτυρίες δημοσιεύονται με τη γραπτή συγκατάθεση των πελατών.</p>
-      <div class="grid-3 list">
-        {testimonials.map((t) => (
-          <figure class="card">
-            <blockquote>«{t.quote}»</blockquote>
-            <figcaption><strong>{t.author}</strong> · {t.role}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
+  <PageHead no="05" kicker="Μαρτυρίες" lead="Οι μαρτυρίες δημοσιεύονται με τη γραπτή συγκατάθεση των πελατών.">
+    <span class="l" style="--i:0"><span>Ιστορίες</span></span>
+    <span class="l" style="--i:1"><span><em>αλλαγής.</em></span></span>
+  </PageHead>
+
+  <section class="list">
+    {testimonials.map((t, i) => (
+      <figure class:list={['pad grid reveal', i % 2 ? 'right' : 'left']}>
+        <p class="kicker n"><span class="rust">0{i + 1}</span></p>
+        <blockquote>«{t.quote}»</blockquote>
+        <figcaption class="kicker">{t.author} — {t.role}</figcaption>
+      </figure>
+    ))}
   </section>
-  <section class="alt center">
-    <div class="narrow">
-      <h2>Η δική σου ιστορία ξεκινά με μια κουβέντα</h2>
-      <a class="btn" href="/epikoinonia">Κλείσε δωρεάν γνωριμία</a>
-    </div>
+
+  <section class="section pad cta">
+    <h2 class="display-l reveal">Η δική σου ιστορία ξεκινά <em>με μια κουβέντα.</em></h2>
+    <p class="reveal"><a class="btn" href="/epikoinonia">Κλείσε δωρεάν γνωριμία <span aria-hidden="true">→</span></a></p>
   </section>
 </Base>
 
 <style>
-  .list { margin-top: 2rem; }
-  figure { margin: 0; }
-  blockquote { margin: 0 0 1rem; font-family: var(--serif); font-size: 1.08rem; }
+  figure { margin: 0; padding-block: clamp(56px, 8vw, 110px); border-bottom: 1px solid var(--rule); row-gap: 20px; }
+  .n { grid-column: 1 / 2; }
+  blockquote { margin: 0; font: italic 300 clamp(2rem, 4.4vw, 4.2rem)/1.08 var(--display); letter-spacing: -.03em; }
+  .left blockquote, .left figcaption { grid-column: 2 / 11; }
+  .right blockquote, .right figcaption { grid-column: 4 / 13; }
+  figcaption { color: var(--ink-2); }
+  .cta { display: grid; gap: 40px; }
+  .cta h2 { max-width: 16ch; }
+  @media (max-width: 900px) {
+    .n, .left blockquote, .left figcaption, .right blockquote, .right figcaption { grid-column: 1 / -1; }
+  }
 </style>

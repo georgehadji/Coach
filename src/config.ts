@@ -2,6 +2,8 @@
 export const site = {
   name: 'Αντώνιος Σακελλάρης',
   role: 'Life & Career Coach',
+  // Πορτρέτο στο public/, π.χ. '/images/portrait.jpg'. Κενό = διακοσμητικό placeholder.
+  portrait: '',
   tagline: 'Από το «κόλλησα» στο επόμενο βήμα σου — με σχέδιο και υποστήριξη.',
   email: 'info@example.gr',
   phone: '+30 690 000 0000',

@@ -3,13 +3,21 @@ import Base from '../layouts/Base.astro';
 import { site } from '../config';
 ---
 <Base title="Ευχαριστώ" noindex>
-  <section class="center">
-    <div class="narrow">
-      <h1>Καλωσόρισες!</h1>
-      <p class="lead">Η εγγραφή σου επιβεβαιώθηκε. Ο οδηγός σου είναι έτοιμος.</p>
-      <p><a class="btn" href={site.leadMagnet.file} download>Κατέβασε τον οδηγό</a></p>
-      <p>Θέλεις να το συζητήσουμε; Κλείσε μια δωρεάν γνωριμία 20 λεπτών.</p>
-      <a class="btn btn-ghost" href="/epikoinonia">Κλείσε γνωριμία</a>
-    </div>
+  <section class="msg pad">
+    <p class="kicker load"><span class="rust">Η εγγραφή επιβεβαιώθηκε</span></p>
+    <h1 class="display-l lines">
+      <span class="l" style="--i:0"><span>Καλωσόρισες</span></span>
+      <span class="l" style="--i:1"><span><em>στη λίστα.</em></span></span>
+    </h1>
+    <p class="lead load" style="--i:1">Ο οδηγός σου είναι έτοιμος: «{site.leadMagnet.title}».</p>
+    <p class="row load" style="--i:2">
+      <a class="btn" href={site.leadMagnet.file} download>Κατέβασε τον οδηγό <span aria-hidden="true">↓</span></a>
+      <a class="btn-line" href="/epikoinonia">Κλείσε δωρεάν γνωριμία</a>
+    </p>
   </section>
 </Base>
+
+<style>
+  .msg { min-height: 70vh; display: grid; align-content: center; gap: 28px; padding-block: 96px; }
+  .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
+</style>

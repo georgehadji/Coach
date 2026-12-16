@@ -2,11 +2,17 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Η σελίδα δεν βρέθηκε" noindex>
-  <section class="center">
-    <div class="narrow">
-      <h1>Η σελίδα δεν βρέθηκε</h1>
-      <p class="lead">Ίσως μετακινήθηκε ή το link δεν είναι σωστό.</p>
-      <a class="btn" href="/">Αρχική</a>
-    </div>
+  <section class="msg pad">
+    <p class="kicker load"><span class="rust">Σφάλμα 404</span></p>
+    <h1 class="display-xl lines">
+      <span class="l" style="--i:0"><span>Λάθος</span></span>
+      <span class="l" style="--i:1"><span><em>στροφή.</em></span></span>
+    </h1>
+    <p class="lead load" style="--i:1">Η σελίδα που ψάχνεις δεν υπάρχει ή μετακινήθηκε. Συμβαίνει — και στη ζωή.</p>
+    <p class="load" style="--i:2"><a class="btn" href="/">Πίσω στην αρχή <span aria-hidden="true">→</span></a></p>
   </section>
 </Base>
+
+<style>
+  .msg { min-height: 70vh; display: grid; align-content: center; gap: 28px; padding-block: 96px; }
+</style>

@@ -1,1 +1,1 @@
-{"name":"coach-site","private":true,"type":"module","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview","test":"node --test"},"dependencies":{"@fontsource-variable/commissioner":"^5.3.1","@fontsource-variable/literata":"^5.3.1","astro":"^7.5.2"}}
+{"name":"coach-site","private":true,"type":"module","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview","test":"node --test"},"dependencies":{"@fontsource-variable/commissioner":"^5.3.1","@fontsource-variable/noto-serif-display":"^5.3.1","astro":"^7.5.2"}}

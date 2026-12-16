@@ -1,27 +1,50 @@
 ---
 import { site } from '../config';
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
 ---
-<form class="nl card" method="post" action="/api/subscribe">
-  <p class="eyebrow">Δωρεάν οδηγός</p>
-  <h3>{site.leadMagnet.title}</h3>
-  <p class="small">Γράψου στο newsletter και κατέβασέ τον αμέσως μετά την επιβεβαίωση του email σου.</p>
-  <label>Όνομα <input name="name" autocomplete="given-name" maxlength="100" /></label>
-  <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
-  <!-- honeypot: κρυφό πεδίο για bots -->
+<form class:list={['nl', { dark }]} method="post" action="/api/subscribe">
+  <p class="kicker">Δωρεάν οδηγός</p>
+  <p class="nl-title">{site.leadMagnet.title}</p>
+  <div class="fields">
+    <label>
+      <span>Όνομα</span>
+      <input name="name" autocomplete="given-name" maxlength="100" />
+    </label>
+    <label>
+      <span>Email</span>
+      <input name="email" type="email" autocomplete="email" required maxlength="254" />
+    </label>
+  </div>
+  <!-- honeypot: hidden field that only bots fill in -->
   <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
   <label class="consent">
     <input type="checkbox" name="consent" value="yes" required />
-    <span>Συμφωνώ να λαμβάνω το newsletter. Μπορώ να διαγραφώ οποιαδήποτε στιγμή. <a href="/aporrito">Πολιτική απορρήτου</a></span>
+    <span>Συμφωνώ να λαμβάνω το newsletter και μπορώ να διαγραφώ οποιαδήποτε στιγμή. <a href="/aporrito">Πολιτική απορρήτου</a></span>
   </label>
-  <button class="btn" type="submit">Θέλω τον οδηγό</button>
+  <button class="btn" type="submit">Στείλε μου τον οδηγό <span aria-hidden="true">→</span></button>
 </form>
 
 <style>
-  .nl { display: grid; gap: .9rem; max-width: 480px; }
-  .nl h3 { margin: 0; }
-  label { display: grid; gap: .3rem; font-weight: 500; }
-  input:not([type='checkbox']) { font: inherit; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-  .consent { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; font-size: .92rem; }
-  .consent input { margin-top: .3rem; width: 1.1rem; height: 1.1rem; flex: none; }
+  .nl { display: grid; gap: 22px; }
+  .nl-title { font: 500 clamp(1.6rem, 2.6vw, 2.2rem)/1.1 var(--display); letter-spacing: -.02em; margin: 0; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  label { display: grid; gap: 6px; }
+  label > span:first-child { font: 500 .72rem/1 var(--text); letter-spacing: .16em; text-transform: uppercase; }
+  input:not([type='checkbox']) {
+    font: 400 1.05rem var(--text); color: inherit; background: transparent;
+    border: 0; border-bottom: 1px solid currentColor; padding: 10px 0; border-radius: 0;
+  }
+  input:not([type='checkbox']):focus { outline: none; border-bottom-color: var(--rust); box-shadow: 0 1px 0 var(--rust); }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: .9rem; line-height: 1.5; }
+  .consent input { accent-color: var(--rust); width: 18px; height: 18px; margin-top: 2px; flex: none; }
+  .consent span { font: inherit; letter-spacing: 0; text-transform: none; }
   .hp { position: absolute; left: -9999px; }
+  .btn { justify-self: start; }
+  .dark { color: var(--paper); }
+  .dark .kicker { color: var(--rust-hi); }
+  .dark input:not([type='checkbox']):focus { border-bottom-color: var(--rust-hi); box-shadow: 0 1px 0 var(--rust-hi); }
+  .dark .btn { background: var(--paper); color: var(--ink); }
+  .dark .btn:hover { background: var(--rust-hi); }
+  @media (max-width: 600px) { .fields { grid-template-columns: 1fr; } }
 </style>
