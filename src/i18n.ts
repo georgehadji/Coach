@@ -36,7 +36,7 @@ const el = {
     concept: 'Concept project για portfolio. Ο coach, τα στοιχεία επικοινωνίας, οι τιμές και οι μαρτυρίες είναι φανταστικά.',
   },
   form: {
-    title: 'Οδηγός: 5 ερωτήσεις για να ξεκαθαρίσεις τον επόμενο στόχο σου',
+    title: '5 ερωτήσεις για τον επόμενο στόχο σου',
     name: 'Όνομα',
     email: 'Email',
     consent: 'Συμφωνώ να λαμβάνω το newsletter και μπορώ να διαγραφώ οποιαδήποτε στιγμή.',
@@ -46,8 +46,14 @@ const el = {
   },
   home: {
     title: 'Αρχική',
-    lead: 'Life & career coach στην Αθήνα. Βοηθάω επαγγελματίες που νιώθουν ότι «κόλλησαν» να βρουν κατεύθυνση και να την ακολουθήσουν με σχέδιο.',
+    role: 'Life & career coach στην Αθήνα.',
+    lead: 'Βοηθάω επαγγελματίες που νιώθουν ότι «κόλλησαν» να βρουν κατεύθυνση και να την ακολουθήσουν με σχέδιο.',
     secondary: 'Δες τα προγράμματα',
+    cityAlt: 'Η Αθήνα από τον Λυκαβηττό: η Ακρόπολη και η πόλη ως τη θάλασσα.',
+    cityCaption: 'Αθήνα, από τον Λυκαβηττό.',
+    rooftopsAlt: 'Η Ακρόπολη πάνω από τις ταράτσες της Πλάκας.',
+    notebookAlt: 'Ανοιχτό σημειωματάριο με τους στόχους της εβδομάδας, δίπλα σε καφέ και laptop.',
+    credits: 'Φωτογραφίες',
     painsTitle: 'Είναι για σένα αν',
     pains: [
       'νιώθεις ότι «κόλλησες» και δεν ξέρεις ποιο είναι το επόμενο βήμα,',
@@ -68,7 +74,7 @@ const el = {
     aboutTitle: 'Ποιος είμαι',
     aboutText: 'Δεκαπέντε χρόνια στο corporate HR, από τη μία πλευρά του τραπεζιού. Πιστοποιημένος coach (ICF PCC) από το 2017, με περισσότερες από 1.200 ώρες συνεδριών. Δουλεύω κυρίως με επαγγελματίες 30–50 ετών που ξέρουν ότι θέλουν κάτι διαφορετικό, αλλά δεν ξέρουν ακόμη τι.',
     aboutLink: 'Η ιστορία μου',
-    nlTitle: 'Μία ιδέα και μία άσκηση, κάθε εβδομάδα.',
+    nlTitle: 'Μία άσκηση την εβδομάδα',
     nlText: 'Ένα σύντομο email για να προχωράς, χωρίς θόρυβο και χωρίς spam. Ξεκίνα με τον δωρεάν οδηγό.',
     faqTitle: 'Συχνές ερωτήσεις',
     faq: [
@@ -185,7 +191,7 @@ const en: typeof el = {
     concept: 'Concept project for a portfolio. The coach, contact details, prices and testimonials are fictional.',
   },
   form: {
-    title: 'Guide: 5 questions to clarify your next goal (in Greek)',
+    title: '5 questions for your next goal',
     name: 'First name',
     email: 'Email',
     consent: 'I agree to receive the newsletter and can unsubscribe at any time.',
@@ -195,8 +201,14 @@ const en: typeof el = {
   },
   home: {
     title: 'Home',
-    lead: 'Life & career coach in Athens. I help professionals who feel stuck find a direction and follow it with a plan.',
+    role: 'Life & career coach in Athens.',
+    lead: 'I help professionals who feel stuck find a direction and follow it with a plan.',
     secondary: 'See the programs',
+    cityAlt: 'Athens from Lycabettus hill: the Acropolis and the city down to the sea.',
+    cityCaption: 'Athens, from Lycabettus hill.',
+    rooftopsAlt: 'The Acropolis above the rooftops of Plaka.',
+    notebookAlt: 'An open notebook with the week’s goals, next to a coffee and a laptop.',
+    credits: 'Photos',
     painsTitle: 'This is for you if you',
     pains: [
       'feel stuck and don’t know what the next step is,',
@@ -217,8 +229,8 @@ const en: typeof el = {
     aboutTitle: 'About me',
     aboutText: 'Fifteen years in corporate HR, on the other side of the table. ICF-certified coach (PCC) since 2017, with more than 1,200 hours of sessions. I mostly work with professionals aged 30–50 who know they want something different but don’t yet know what.',
     aboutLink: 'My story',
-    nlTitle: 'One idea and one exercise, every week.',
-    nlText: 'A short email to keep you moving, with no noise and no spam. Start with the free guide.',
+    nlTitle: 'One exercise a week',
+    nlText: 'A short email to keep you moving, with no noise and no spam. Start with the free guide (in Greek).',
     faqTitle: 'Frequently asked questions',
     faq: [
       ['How do sessions work?', 'Online via Google Meet or Zoom. All you need is a computer or phone and a quiet spot.'],

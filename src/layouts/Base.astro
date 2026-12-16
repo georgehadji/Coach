@@ -101,9 +101,24 @@ const ld = page === 'home' && {
       </div>
       <p class="footer-small footer-first">{t.footer.disclaimer}</p>
       {site.demo && <p class="footer-small footer-concept">{t.footer.concept}</p>}
+      <slot name="credits" />
       <p class="footer-small">© {year} {t.name}</p>
     </div>
   </footer>
+  <script>
+    // Each section's parts rise in, one after another, as the section enters.
+    // The class is added here, so without script (or with reduced motion) nothing is hidden.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -12% 0px' });
+      for (const g of document.querySelectorAll('main section:not(.hero), main > figure')) {
+        const parts = [...g.children].flatMap((c) => (c.matches('div, ul, ol') && c.children.length < 9 ? [...c.children] : [c]));
+        parts.forEach((el, i) => { el.classList.add('rise'); el.style.setProperty('--d', `${Math.min(i, 6) * 80}ms`); });
+        io.observe(g);
+      }
+    }
+  </script>
 </body>
 </html>
 
@@ -169,16 +184,12 @@ const ld = page === 'home' && {
   .skip { position: absolute; left: -9999px; }
   .skip:focus { left: 1rem; top: 1rem; background: var(--wall); padding: .6rem 1rem; z-index: 200; }
 
-  /* masthead: translucent layer, content scrolls under it */
-  .masthead {
-    position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--wall) 82%, transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
-  }
+  /* masthead: a plain bar in the page colour */
+  .masthead { position: sticky; top: 0; z-index: 50; background: var(--wall); }
   .mast-row { display: flex; align-items: center; gap: 24px; min-height: 68px; }
   .mast-name { font: 500 1.2rem/1 var(--display); text-decoration: none; margin-right: auto; }
   .mast-nav { display: flex; gap: clamp(16px, 2.2vw, 32px); font-size: .95rem; }
-  .mast-nav a { text-decoration: none; padding-block: 6px; border-bottom: 1px solid transparent; }
+  .mast-nav a { text-decoration: none; padding-block: 6px; border-bottom: 2px solid transparent; }
   .mast-nav a[aria-current='page'] { border-bottom-color: var(--ink); }
   @media (hover: hover) { .mast-nav a:hover { border-bottom-color: var(--line); } }
   .mast-end { display: flex; align-items: center; gap: 12px; }
@@ -189,11 +200,12 @@ const ld = page === 'home' && {
   .mast-menu summary::-webkit-details-marker { display: none; }
   .mast-menu::details-content { transition: content-visibility .35s allow-discrete; }
   .mast-menu nav {
-    position: fixed; inset: 68px 0 auto 0; background: var(--wall); border-bottom: 1px solid var(--line);
+    position: fixed; inset: 68px 0 auto 0; background: var(--wall); box-shadow: 0 24px 40px -24px rgba(28, 38, 50, .35);
     padding: 16px var(--pad) 28px; display: grid; gap: 2px;
-    opacity: 0; translate: 0 -10px; transition: opacity .25s var(--ease), translate .35s var(--ease);
+    opacity: 0; translate: 0 -10px; visibility: hidden;
+    transition: opacity .25s var(--ease), translate .35s var(--ease), visibility 0s .35s;
   }
-  .mast-menu[open] nav { opacity: 1; translate: 0 0; }
+  .mast-menu[open] nav { opacity: 1; translate: 0 0; visibility: visible; transition-delay: 0s; }
   @starting-style { .mast-menu[open] nav { opacity: 0; translate: 0 -10px; } }
   .mast-menu nav a:not(.btn) { font: 400 2rem/1.35 var(--display); text-decoration: none; }
   .mast-menu nav a[aria-current='page'] { color: var(--accent); }
@@ -207,18 +219,23 @@ const ld = page === 'home' && {
   .footer a { color: inherit; }
   .footer-big { display: inline-block; font: 400 clamp(3rem, 9vw, 8rem)/.95 var(--display); letter-spacing: -.035em; text-decoration: none; margin-bottom: clamp(48px, 7vw, 88px); }
   @media (hover: hover) { .footer-big:hover { color: var(--surface-2); } }
-  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; padding-top: 28px; border-top: 1px solid rgba(243, 245, 247, .2); }
+  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
   .footer-grid p { margin-bottom: .35em; }
   .footer-name { font: 500 1.4rem/1.2 var(--display); }
   .footer-small { font-size: .85rem; color: rgba(243, 245, 247, .84); margin: 0 0 .3em; }
   .footer-first { margin-top: 48px; }
   .footer-concept { color: var(--surface-2); }
 
-  @media (prefers-reduced-transparency: reduce) {
-    .masthead { background: var(--wall); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  }
   @media (prefers-contrast: more) {
     :root { --ink-2: #2c3a48; --line: rgba(28, 38, 50, .45); }
+  }
+  .rise { opacity: 0; translate: 0 24px; transition: opacity .7s var(--ease) var(--d), translate .9s var(--ease) var(--d); }
+  .in .rise { opacity: 1; translate: 0 0; }
+  /* the city picture settles as it scrolls through */
+  @supports (animation-timeline: view()) {
+    main > figure img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    @keyframes settle { from { scale: 1.12; } to { scale: 1; } }
+    main > figure picture { display: block; overflow: hidden; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
+import { Picture } from 'astro:assets';
+import city from '../assets/places/athens-lycabettus.jpg';
+import rooftops from '../assets/places/acropolis-rooftops.jpg';
+import notebook from '../assets/places/notebook.webp';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { copy, routes, packagesFor, type Lang } from '../i18n';
 interface Props { lang: Lang }
@@ -16,7 +20,8 @@ const pkgs = packagesFor(lang);
     </h1>
     <Portrait lang={lang} eager class="hero-photo" sizes="(max-width: 860px) 100vw, 56vw" />
     <div class="hero-text">
-      <p class="intro">{h.lead}</p>
+      <p class="intro">{h.role}</p>
+      <p class="lead">{h.lead}</p>
       <div class="actions">
         <a class="btn btn-cta" href={routes.contact[lang]}>{t.cta}</a>
         <a class="link" href={routes.programs[lang]}>{h.secondary}</a>
@@ -31,6 +36,11 @@ const pkgs = packagesFor(lang);
       {h.pains.map((p) => <li>{p}</li>)}
     </ul>
   </section>
+
+  <figure class="band">
+    <Picture src={city} alt={h.cityAlt} widths={[800, 1400, 2000]} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="webp" />
+    <figcaption class="wrap note">{h.cityCaption}</figcaption>
+  </figure>
 
   <section class="wrap">
     <div class="panel method">
@@ -52,9 +62,9 @@ const pkgs = packagesFor(lang);
       {pkgs.map((p) => (
         <li class:list={['pkg', { featured: p.featured }]}>
           <h3>{p.name}</h3>
-          <p class="pkg-meta">{p.duration}</p>
           <p class="pkg-for">{p.forWho}</p>
           <p class="pkg-price">{p.price}</p>
+          <p class="pkg-meta">{p.duration}</p>
         </li>
       ))}
     </ul>
@@ -87,15 +97,19 @@ const pkgs = packagesFor(lang);
   <section class="wrap">
     <div class="panel nl-panel split">
       <div>
-        <p class="nl-kicker">{h.nlTitle}</p>
+        <h2 class="nl-kicker">{h.nlTitle}</h2>
         <p class="note">{h.nlText}</p>
+        <Picture class="nl-photo" src={notebook} alt={h.notebookAlt} widths={[480, 800]} sizes="(max-width: 860px) 100vw, 40vw" formats={['avif', 'webp']} fallbackFormat="webp" />
       </div>
       <NewsletterForm lang={lang} />
     </div>
   </section>
 
   <section class="section wrap split">
-    <h2>{h.faqTitle}</h2>
+    <div>
+      <h2>{h.faqTitle}</h2>
+      <Picture class="faq-photo" src={rooftops} alt={h.rooftopsAlt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 44vw" formats={['avif', 'webp']} fallbackFormat="webp" />
+    </div>
     <div class="faq">
       {h.faq.map(([q, a]) => (
         <details>
@@ -105,6 +119,7 @@ const pkgs = packagesFor(lang);
       ))}
     </div>
   </section>
+  <p class="footer-small credits" slot="credits">{h.credits}: <a href="https://commons.wikimedia.org/w/index.php?curid=27775504">«Attica 06-13 Athens 36 View from Lycabettus»</a>, A.Savin, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, Wikimedia Commons; <a href="https://wordpress.org/photos/photo/7316491eb4/">«The Parthenon atop the Acropolis»</a>, Michelle Frechette, CC0; <a href="https://www.rawpixel.com/image/11515751/persons-hands-notebook-and-cup-coffee">«Person's hands notebook cup coffee»</a>, rawpixel, CC0.</p>
 </Base>
 
 <style>
@@ -121,7 +136,8 @@ const pkgs = packagesFor(lang);
   .name span { animation: word .9s var(--ease) both; animation-delay: calc(var(--i) * 160ms + 100ms); }
   @keyframes word { from { opacity: 0; translate: 0 .3em; } }
   .hero-text { grid-area: text; }
-  .intro { font: 400 clamp(1.3rem, 1.9vw, 1.75rem)/1.35 var(--display); letter-spacing: -.01em; margin: 0 0 32px; max-width: 24em; }
+  .intro { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.15 var(--display); letter-spacing: -.015em; margin: 0 0 16px; }
+  .hero .lead { margin: 0 0 32px; max-width: 34em; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-bottom: 14px; }
   .hero .note { margin: 0; }
   .hero :global(.hero-photo) { grid-area: photo; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 22%; border-radius: var(--radius); }
@@ -139,9 +155,10 @@ const pkgs = packagesFor(lang);
 
   .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; margin-bottom: clamp(32px, 4vw, 48px); }
   .pkgs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .pkg { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; }
-  .pkg.featured { background: var(--surface); border-color: transparent; }
-  .pkg-meta { color: var(--ink-2); font-size: .95rem; margin: 6px 0 16px; }
+  .pkg { background: var(--surface); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .pkg.featured { background: var(--ink); color: var(--wall); }
+  .pkg.featured .pkg-meta { color: var(--surface-2); }
+  .pkg-meta { color: var(--ink-2); margin: 0; }
   .pkg-for { flex: 1; }
   .pkg-price { font: 400 2.2rem/1 var(--display); margin: 8px 0 0; }
 
@@ -157,14 +174,20 @@ const pkgs = packagesFor(lang);
   .quotes strong { color: var(--ink); font-weight: 600; }
 
   .nl-panel { align-items: start; }
+  .nl-panel :global(.nl-photo) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; margin-top: 28px; }
+  .band { margin: 0 0 clamp(120px, 14vw, 200px); }
+  .band :global(img) { display: block; width: 100%; height: clamp(280px, 56vh, 640px); object-fit: cover; object-position: 50% 60%; }
+  .band figcaption { margin-top: 12px; }
+  :global(.faq-photo) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); margin-top: clamp(28px, 4vw, 48px); }
   .nl-kicker { font: 400 clamp(1.9rem, 3.2vw, 2.8rem)/1.08 var(--display); letter-spacing: -.02em; margin-bottom: 16px; }
 
-  .faq details { border-bottom: 1px solid var(--line); }
-  .faq details:first-child { border-top: 1px solid var(--line); }
+  .faq { display: grid; gap: 8px; }
+  .faq details { background: var(--surface); border-radius: 16px; padding-inline: 24px; }
   .faq summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; position: relative; font-size: 1.15rem; font-weight: 500; }
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after { content: '+'; position: absolute; right: 4px; top: 50%; translate: 0 -50%; font-size: 1.6rem; font-weight: 300; color: var(--accent); transition: rotate .3s var(--ease); }
   .faq details[open] summary::after { rotate: 45deg; }
+  @media (hover: hover) { .faq summary:hover { color: var(--accent); } }
   .faq details::details-content { block-size: 0; overflow: clip; transition: block-size .35s var(--ease), content-visibility .35s allow-discrete; }
   .faq details[open]::details-content { block-size: auto; }
   .faq details p { color: var(--ink-2); padding-bottom: 22px; margin: 0; max-width: 60ch; }
