@@ -46,8 +46,7 @@ const el = {
   },
   home: {
     title: 'Αρχική',
-    words: ['Άνθρωποι.', 'Σαφήνεια.', 'Δράση.', 'Καλύτερα αποτελέσματα.'],
-    lead: 'Βοηθάω επαγγελματίες που νιώθουν ότι «κόλλησαν» να βρουν κατεύθυνση και να την ακολουθήσουν με σχέδιο.',
+    lead: 'Life & career coach στην Αθήνα. Βοηθάω επαγγελματίες που νιώθουν ότι «κόλλησαν» να βρουν κατεύθυνση και να την ακολουθήσουν με σχέδιο.',
     secondary: 'Δες τα προγράμματα',
     painsTitle: 'Είναι για σένα αν',
     pains: [
@@ -196,8 +195,7 @@ const en: typeof el = {
   },
   home: {
     title: 'Home',
-    words: ['People.', 'Clarity.', 'Action.', 'Better results.'],
-    lead: 'I help professionals who feel stuck find a direction and follow it with a plan.',
+    lead: 'Life & career coach in Athens. I help professionals who feel stuck find a direction and follow it with a plan.',
     secondary: 'See the programs',
     painsTitle: 'This is for you if you',
     pains: [
