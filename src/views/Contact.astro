@@ -56,17 +56,13 @@ const [user, domain] = site.email.split('@');
   <section class="split wrap" aria-labelledby="cal-title">
     <div class="stage"><Picture src={phone} alt={h.phoneAlt} widths={[640, 960, 1400]} sizes="(max-width: 860px) 100vw, 45vw" formats={['avif', 'webp']} fallbackFormat="webp" /></div>
     <div class="side">
-      <div id="cal" class="cal" data-loading={c.calLoading}>
+      <div id="cal" class="cal" data-loading={c.calLoading} data-title={c.calTitle}>
         <h2 id="cal-title">{c.calTitle}</h2>
-        {site.demo
-          ? <p>{c.calDemo}</p>
-          : <>
-              <p>{c.calNote} <a href={routes.privacy[lang]}>{copy[lang].footer.privacy}</a></p>
-              <div class="actions">
-                <button class="btn" id="load-cal" type="button" data-cal={calLink}>{c.calButton}</button>
-                <a class="link" href={`https://cal.com/${calLink}`} target="_blank" rel="noopener">{c.calOpen}</a>
-              </div>
-            </>}
+        <p>{c.calNote} <a href={routes.privacy[lang]}>{copy[lang].footer.privacy}</a></p>
+        <div class="actions">
+          <button class="btn" id="load-cal" type="button" data-cal={calLink}>{c.calButton}</button>
+          <a class="link" href={`https://cal.com/${calLink}`} target="_blank" rel="noopener">{c.calOpen}</a>
+        </div>
       </div>
     </div>
   </section>
@@ -111,24 +107,22 @@ const [user, domain] = site.email.split('@');
     setInterval(tick, 30_000);
   }
 
-  // Bundled (not inline) so the Content Security Policy can hash it; the Cal link comes from the button.
+  // Booking: the Cal.com page loads in a plain iframe only when asked for. Cal's embed.js is not used,
+  // because it injects inline styles that the Content Security Policy blocks.
   const btn = document.getElementById('load-cal');
   btn?.addEventListener('click', () => {
-      const calLink = btn.dataset.cal;
-      const C = window as any;
-      // Official Cal.com embed snippet
-      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(C, "https://app.cal.com/embed/embed.js", "init");
-      C.Cal('init', { origin: 'https://cal.com' });
-      const box = document.getElementById('cal')!;
-      box.setAttribute('aria-busy', 'true');
-      box.innerHTML = '';
-      const status = document.createElement('p');
-      status.setAttribute('role', 'status');
-      status.textContent = box.dataset.loading;
-      box.append(status);
-      box.classList.add('loaded');
-      C.Cal('inline', { elementOrSelector: '#cal', calLink, layout: 'month_view' });
-    }, { once: true });
+    const box = document.getElementById('cal')!;
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    status.textContent = box.dataset.loading ?? '';
+    const frame = document.createElement('iframe');
+    frame.src = `https://cal.com/${btn.dataset.cal}?embed=true&layout=month_view&theme=light`;
+    frame.title = box.dataset.title ?? '';
+    frame.addEventListener('load', () => { status.remove(); box.removeAttribute('aria-busy'); }, { once: true });
+    box.setAttribute('aria-busy', 'true');
+    box.classList.add('loaded');
+    box.replaceChildren(box.querySelector('h2') ?? '', status, frame);
+  }, { once: true });
 </script>
 
 <style>
@@ -171,7 +165,9 @@ const [user, domain] = site.email.split('@');
 
   /* booking */
   .cal { display: grid; gap: 20px; justify-items: start; }
-  .cal.loaded { padding: 0; min-height: 680px; display: block; overflow: auto; background: #fff; border-radius: var(--radius-m); }
+  .cal.loaded { display: grid; gap: 20px; }
+  .side:has(.cal.loaded) { max-width: none; }
+  .cal.loaded :global(iframe) { display: block; width: 100%; height: min(760px, 86svh); border: 0; background: #fff; border-radius: var(--radius-m); }
 
   /* the close: the address as display type on ink-blue, phone and the Athens clock in the corners */
   .write { background: var(--accent-2); color: var(--on-accent); margin-top: clamp(64px, 9vw, 140px); }

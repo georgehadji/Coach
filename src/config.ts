@@ -1,23 +1,23 @@
 // Στοιχεία του coach που δεν αλλάζουν με τη γλώσσα. Τα κείμενα είναι στο src/i18n.ts.
 // Concept project για portfolio: ο coach, τα στοιχεία, οι τιμές και οι μαρτυρίες είναι φανταστικά.
-// Οι τιμές επικοινωνίας είναι επίτηδες μη πραγματικές (example.com, αριθμός που δεν καλείται).
+// Τα στοιχεία επικοινωνίας και ο ΑΦΜ είναι τυχαία δείγματα για το portfolio.
 export const site = {
-  // true = η φόρμα και το ημερολόγιο δεν καλούν τρίτες υπηρεσίες, δείχνουν demo επιβεβαίωση
+  // true = η φόρμα newsletter δεν καλεί τρίτες υπηρεσίες, δείχνει demo επιβεβαίωση
   demo: true,
   url: 'https://coach-eight-iota.vercel.app',
   name: 'Νικόλαος Βλαχάκης',
   nameEn: 'Nikolaos Vlachakis',
   role: 'Life & Career Coach',
-  email: 'hello@example.com',
-  phone: '+30 210 000 0000',
-  whatsapp: '302100000000', // μόνο ψηφία, για wa.me link
+  email: 'nikolaos@vlachakiscoach.gr',
+  phone: '+30 694 518 2736',
+  whatsapp: '306945182736', // μόνο ψηφία, για wa.me link
   business: {
     legalName: 'Βλαχάκης Νικόλαος',
-    vat: '000000000',
+    vat: '094827316',
     address: 'Αθήνα',
   },
-  // Cal.com: username/event. Δεν χρησιμοποιείται όσο demo = true.
-  calLink: 'demo/gnorimia',
+  // Cal.com: username/event. Δημόσιο demo event του Cal.com, ώσπου να μπει ο λογαριασμός του coach.
+  calLink: 'rick/get-rick-rolled',
   leadMagnet: '/odigos.pdf',
 };
 
