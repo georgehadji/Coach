@@ -230,7 +230,7 @@
       #v(10pt)
       #text(size: 11pt, weight: 600)[#link("https://coach-eight-iota.vercel.app/epikoinonia")[coach-eight-iota.vercel.app/epikoinonia]]
       #v(2pt)
-      #text(size: 9pt)[hello\@example.com · +30 210 000 0000]
+      #text(size: 9pt)[nikolaos\@vlachakiscoach.gr · +30 694 518 2736]
     ]
     v(8pt)
     text(size: 7.5pt, fill: ink2)[Το coaching δεν αποτελεί ψυχοθεραπεία ούτε ιατρική ή νομική συμβουλή. © 2026 Νικόλαος Βλαχάκης.]
