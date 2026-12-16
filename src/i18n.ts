@@ -11,8 +11,8 @@ export const routes = {
   contact: { el: '/epikoinonia', en: '/en/contact' },
   check: { el: '/elegxe-email', en: '/en/check-email' },
   thanks: { el: '/efxaristo', en: '/en/thanks' },
-  privacy: { el: '/aporrito', en: '/aporrito' },
-  terms: { el: '/oroi', en: '/oroi' },
+  privacy: { el: '/aporrito', en: '/en/privacy' },
+  terms: { el: '/oroi', en: '/en/terms' },
   notFound: { el: '/404', en: '/en' },
 } as const;
 export type PageKey = keyof typeof routes;
@@ -180,8 +180,8 @@ const en: typeof el = {
   portraitAlt: 'Portrait of Nikolaos Vlachakis',
   footer: {
     talk: 'Let’s talk.',
-    privacy: 'Privacy policy (Greek)',
-    terms: 'Terms (Greek)',
+    privacy: 'Privacy policy',
+    terms: 'Terms',
     disclaimer: 'Coaching is not psychotherapy, nor medical or legal advice.',
     concept: 'Concept project for a portfolio. The coach, contact details, prices and testimonials are fictional.',
   },

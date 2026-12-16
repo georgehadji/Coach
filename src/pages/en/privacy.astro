@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../config';
+---
+<Base title="Privacy policy" page="privacy" lang="en">
+  <section class="legal wrap">
+    <div class="prose">
+      <h1>Privacy policy</h1>
+      <p class="kicker note"><strong>Template: to be reviewed by a lawyer before publication.</strong> Last updated: 1 December 2026</p>
+
+      <h2>Data controller</h2>
+      <p>{site.business.legalName}, VAT no. {site.business.vat}, {site.business.address}. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+      <h2>What data we collect and why</h2>
+      <ul>
+        <li><strong>Newsletter:</strong> name and email, with your consent (GDPR Article 6(1)(a)), to send you the newsletter and the free guide. You can withdraw consent through the link in every email.</li>
+        <li><strong>Bookings:</strong> name, email and your answers to the booking questions, to arrange the meeting (Article 6(1)(b)).</li>
+        <li><strong>Clients:</strong> contact and billing details, to perform the contract and meet tax obligations (Article 6(1)(b) and (c)). Session notes are kept confidential.</li>
+        <li><strong>Visitor statistics:</strong> anonymous, without cookies (Cloudflare Web Analytics).</li>
+      </ul>
+
+      <h2>Cookies</h2>
+      <p>This website does not use cookies. The booking calendar (Cal.com) loads only if you click “Show available times” and may use its own functional cookies.</p>
+
+      <h2>Partners (processors)</h2>
+      <ul>
+        <li>Cloudflare: website hosting and statistics</li>
+        <li>Brevo (France): newsletter and contact management</li>
+        <li>Cal.com: appointment booking</li>
+        <li>Stripe: payments</li>
+        <li>Google: calendar and video calls (Google Meet)</li>
+      </ul>
+      <p>Where data is transferred outside the EEA, the Standard Contractual Clauses or the EU-US Data Privacy Framework apply.</p>
+
+      <h2>Retention</h2>
+      <p>Newsletter: until you unsubscribe. Bookings that do not lead to a collaboration: up to 12 months. Client data: as long as tax law requires.</p>
+
+      <h2>Your rights</h2>
+      <p>Access, rectification, erasure, restriction, portability, objection and withdrawal of consent, by email to <a href={`mailto:${site.email}`}>{site.email}</a>. You have the right to lodge a complaint with the Hellenic Data Protection Authority (<a href="https://www.dpa.gr" rel="noopener">dpa.gr</a>).</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { padding-block: clamp(56px, 9vw, 120px); }
+  .prose { max-width: 68ch; }
+  .prose h1 { font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 28px; }
+  .prose h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin: 56px 0 16px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .prose ul { padding-left: 1.2em; }
+  .prose li { margin-bottom: .6em; }
+  .prose a { color: var(--accent); }
+  .note { color: var(--ink-2); line-height: 1.7; }
+</style>

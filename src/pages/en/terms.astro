@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../config';
+---
+<Base title="Terms of service" page="terms" lang="en">
+  <section class="legal wrap">
+    <div class="prose">
+      <h1>Terms of service</h1>
+      <p class="kicker note"><strong>Template: to be reviewed by a lawyer before publication.</strong> Last updated: 1 December 2026</p>
+
+      <h2>Provider</h2>
+      <p>{site.business.legalName}, VAT no. {site.business.vat}, {site.business.address}, <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+      <h2>Nature of the service</h2>
+      <p>Coaching is a collaborative process aimed at reaching personal or professional goals. <strong>It is not psychotherapy, nor psychological, medical, legal or financial advice.</strong> The client is responsible for their own decisions and actions. No specific result is guaranteed.</p>
+
+      <h2>Sessions, cancellations and no-shows</h2>
+      <ul>
+        <li>A session can be rescheduled or cancelled free of charge up to [24] hours before it starts.</li>
+        <li>A no-show or a later cancellation counts as a session held.</li>
+        <li>The sessions of a program must be completed within the program’s duration plus one month.</li>
+      </ul>
+
+      <h2>Payments</h2>
+      <p>Prices include VAT where due. Payment is made through Stripe, in full or in instalments where stated. A valid receipt or invoice is issued for every payment.</p>
+
+      <h2>Right of withdrawal</h2>
+      <p>As a consumer, you may withdraw within 14 days of purchase, without giving a reason, by emailing {site.email}. If you asked for the sessions to start within those 14 days, the refund is reduced by the value of the sessions already held.</p>
+      <p>For digital content (for example courses or ebooks), the right of withdrawal ends once access begins, provided you gave explicit consent and acknowledged losing the right at purchase.</p>
+
+      <h2>Confidentiality</h2>
+      <p>What is discussed in sessions stays confidential, unless the law requires otherwise or there is an immediate risk to someone’s life or safety.</p>
+
+      <h2>Intellectual property</h2>
+      <p>The material (exercises, guides, videos) is for personal use and may not be redistributed.</p>
+
+      <h2>Governing law</h2>
+      <p>Greek law. For disputes with consumers, you can also contact the Hellenic Consumer Ombudsman.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { padding-block: clamp(56px, 9vw, 120px); }
+  .prose { max-width: 68ch; }
+  .prose h1 { font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 28px; }
+  .prose h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin: 56px 0 16px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .prose ul { padding-left: 1.2em; }
+  .prose li { margin-bottom: .6em; }
+  .prose a { color: var(--accent); }
+  .note { color: var(--ink-2); line-height: 1.7; }
+</style>
