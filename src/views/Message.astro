@@ -2,13 +2,18 @@
 // Short single-message pages: check email, thank you, not found.
 import Base from '../layouts/Base.astro';
 import { site } from '../config';
+import { Picture } from 'astro:assets';
+import city from '../assets/places/athens-lycabettus.jpg';
+import notebook from '../assets/places/notebook.webp';
 import { copy, routes, type Lang } from '../i18n';
 interface Props { lang: Lang; page: 'check' | 'thanks' | 'notFound' }
 const { lang, page } = Astro.props;
 const t = copy[lang];
+const pic = page === 'notFound' ? { src: city, alt: t.home.cityAlt } : { src: notebook, alt: t.home.notebookAlt };
 ---
 <Base title={t[page].title} lang={lang} page={page} noindex>
   <section class="msg wrap">
+    <div class="msg-text">
     {page === 'check' && <>
       <h1>{t.check.title}</h1>
       <p class="lead">{t.check.text}</p>
@@ -26,11 +31,16 @@ const t = copy[lang];
       <p class="lead">{t.notFound.text}</p>
       <a class="btn" href={routes.home[lang]}>{t.notFound.back}</a>
     </>}
+    </div>
+    <Picture class="msg-photo" src={pic.src} alt={pic.alt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 42vw" formats={['avif', 'webp']} fallbackFormat="webp" />
   </section>
 </Base>
 
 <style>
-  .msg { min-height: 60vh; display: grid; align-content: center; justify-items: start; gap: 24px; padding-block: clamp(64px, 10vw, 140px); }
+  .msg { min-height: 60vh; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(64px, 10vw, 140px); }
+  .msg-text { display: grid; justify-items: start; gap: 24px; }
+  .msg :global(.msg-photo) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+  @media (max-width: 860px) { .msg { grid-template-columns: 1fr; } .msg :global(.msg-photo) { aspect-ratio: 16 / 10; } }
   h1 { font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -.03em; max-width: 16ch; }
   .lead, .note { margin: 0; max-width: 52ch; }
   .demo { padding: 20px 24px; margin: 0; max-width: 60ch; }

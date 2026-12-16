@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import notebook from '../assets/places/notebook.webp';
 import { copy, routes, packagesFor, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -9,16 +10,15 @@ const p = t.programs;
 const pkgs = packagesFor(lang);
 ---
 <Base title={p.title} description={p.description} lang={lang} page="programs">
-  <PageHead lead={p.lead}>{p.heading}</PageHead>
+  <PageHead lead={p.lead} image={notebook} alt={t.home.notebookAlt}>{p.heading}</PageHead>
 
-  <section class="wrap">
+  <section class="wrap programs">
     <ul class="pkgs">
       {pkgs.map((k) => (
         <li class:list={['pkg', { featured: k.featured }]}>
-          {k.featured && <p class="badge">{p.featured}</p>}
           <h2>{k.name}</h2>
-          <p class="meta">{k.duration}</p>
           <p class="price">{k.price}</p>
+          <p class="meta">{k.duration}</p>
           <p class="for">{k.forWho}</p>
           <ul class="inc">
             {k.includes.map((i) => <li>{i}</li>)}
@@ -33,15 +33,16 @@ const pkgs = packagesFor(lang);
 
 <style>
   .pkgs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
-  .pkg { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; }
-  .pkg.featured { background: var(--surface); border-color: transparent; }
-  .badge { align-self: flex-start; background: var(--accent); color: #fff; font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 16px; }
+  .programs { padding-bottom: clamp(120px, 14vw, 200px); }
+  .pkg { background: var(--surface); border-radius: var(--radius); padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; }
+  .pkg.featured { background: var(--ink); color: var(--wall); }
+  .pkg.featured .meta, .pkg.featured .inc { color: var(--surface-2); }
   h2 { font-size: clamp(1.6rem, 2.4vw, 2rem); }
-  .meta { color: var(--ink-2); margin: 6px 0 20px; }
-  .price { font: 400 clamp(2.4rem, 4vw, 3.2rem)/1 var(--display); letter-spacing: -.02em; margin-bottom: 20px; }
+  .meta { color: var(--ink-2); margin: -8px 0 20px; }
+  .price { font: 400 clamp(2.4rem, 4vw, 3.2rem)/1 var(--display); letter-spacing: -.02em; margin: 20px 0; }
   .inc { padding-left: 1.1em; margin: 0 0 28px; flex: 1; color: var(--ink-2); }
   .inc li { margin-bottom: 6px; }
   .btn { align-self: flex-start; }
-  .fine { margin-top: 32px; max-width: 70ch; }
+  .fine { margin-top: 32px; max-width: 60ch; }
   @media (max-width: 960px) { .pkgs { grid-template-columns: 1fr; } }
 </style>

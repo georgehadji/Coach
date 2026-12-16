@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { site } from '../../config';
+import Legal from '../../components/Legal.astro';
 ---
 <Base title="Privacy policy" page="privacy" lang="en">
-  <section class="legal wrap">
-    <div class="prose">
+  <Legal lang="en">
       <h1>Privacy policy</h1>
       <p class="kicker note"><strong>Template: to be reviewed by a lawyer before publication.</strong> Last updated: 1 December 2026</p>
 
@@ -36,17 +36,6 @@ import { site } from '../../config';
 
       <h2>Your rights</h2>
       <p>Access, rectification, erasure, restriction, portability, objection and withdrawal of consent, by email to <a href={`mailto:${site.email}`}>{site.email}</a>. You have the right to lodge a complaint with the Hellenic Data Protection Authority (<a href="https://www.dpa.gr" rel="noopener">dpa.gr</a>).</p>
-    </div>
-  </section>
+  </Legal>
 </Base>
 
-<style>
-  .legal { padding-block: clamp(56px, 9vw, 120px); }
-  .prose { max-width: 68ch; }
-  .prose h1 { font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 28px; }
-  .prose h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin: 56px 0 16px; padding-top: 20px; border-top: 1px solid var(--line); }
-  .prose ul { padding-left: 1.2em; }
-  .prose li { margin-bottom: .6em; }
-  .prose a { color: var(--accent); }
-  .note { color: var(--ink-2); line-height: 1.7; }
-</style>

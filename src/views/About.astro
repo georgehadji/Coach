@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import { Picture } from 'astro:assets';
+import city from '../assets/places/athens-lycabettus.jpg';
+import rooftops from '../assets/places/acropolis-rooftops.jpg';
+import notebook from '../assets/places/notebook.webp';
 import Portrait from '../components/Portrait.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { copy, routes, type Lang } from '../i18n';
@@ -10,7 +14,7 @@ const t = copy[lang];
 const a = t.about;
 ---
 <Base title={a.title} description={a.description} lang={lang} page="about">
-  <PageHead lead={a.lead}>{a.heading}</PageHead>
+  <PageHead lead={a.lead} image={city} alt={t.home.cityAlt}>{a.heading}</PageHead>
 
   <section class="wrap split story">
     <Portrait lang={lang} eager class="story-photo" sizes="(max-width: 860px) 100vw, 40vw" />
@@ -22,18 +26,24 @@ const a = t.about;
   </section>
 
   <section class="section wrap split">
-    <h2>{a.credsTitle}</h2>
+    <div>
+      <h2>{a.credsTitle}</h2>
+      <Picture class="side-photo" src={rooftops} alt={t.home.rooftopsAlt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 40vw" formats={['avif', 'webp']} fallbackFormat="webp" />
+    </div>
     <dl class="creds">
       {a.creds.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
     </dl>
   </section>
 
   <section class="wrap">
-    <div class="panel">
+    <div class="panel values-panel">
+      <Picture class="side-photo" src={notebook} alt={t.home.notebookAlt} widths={[480, 800]} sizes="(max-width: 860px) 100vw, 36vw" formats={['avif', 'webp']} fallbackFormat="webp" />
+      <div>
       <h2 class="values-h">{a.valuesTitle}</h2>
       <ul class="values">
         {a.values.map(([k, v]) => <li><h3>{k}</h3><p>{v}</p></li>)}
       </ul>
+      </div>
     </div>
   </section>
 
@@ -43,22 +53,24 @@ const a = t.about;
 </Base>
 
 <style>
-  .story { align-items: start; }
+  .story { align-items: start; padding-bottom: clamp(64px, 9vw, 128px); }
   .story :global(.story-photo) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); }
   .body { font-size: 1.15rem; line-height: 1.7; }
-  blockquote { margin: 36px 0; font: 400 clamp(1.6rem, 2.6vw, 2.2rem)/1.2 var(--display); letter-spacing: -.015em; color: var(--accent); }
-  .creds { margin: 0; display: grid; }
-  .creds div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .creds div:first-child { border-top: 1px solid var(--line); }
+  blockquote { margin: 36px 0; font: 400 clamp(1.4rem, 2.6vw, 2.2rem)/1.2 var(--display); letter-spacing: -.015em; color: var(--accent); }
+  .creds { margin: 0; display: grid; gap: 8px; }
+  .creds div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 18px 24px; background: var(--surface); border-radius: 16px; }
+  :global(.side-photo) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); margin-top: clamp(28px, 4vw, 48px); }
+  .values-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .values-panel :global(.side-photo) { margin-top: 0; aspect-ratio: 4 / 5; }
   dt { font-weight: 600; }
   dd { margin: 0; color: var(--ink-2); }
   .values-h { margin-bottom: 32px; }
-  .values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 28px; }
   .values h3 { margin-bottom: 8px; }
   .values p { color: var(--ink-2); margin: 0; }
   .nl-wrap { max-width: 860px; }
   @media (max-width: 860px) {
-    .values { grid-template-columns: 1fr; }
+    .values-panel { grid-template-columns: 1fr; }
     .creds div { grid-template-columns: 1fr; gap: 4px; }
   }
 </style>

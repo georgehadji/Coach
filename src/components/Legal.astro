@@ -1,0 +1,28 @@
+---
+// Legal pages: the text on the left, a picture of the city held beside it on wide screens.
+import { Picture } from 'astro:assets';
+import rooftops from '../assets/places/acropolis-rooftops.jpg';
+import { copy, type Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'el' } = Astro.props;
+---
+<section class="legal wrap">
+  <div class="prose"><slot /></div>
+  <Picture class="legal-photo" src={rooftops} alt={copy[lang].home.rooftopsAlt} widths={[480, 800, 1200]} sizes="40vw" formats={['avif', 'webp']} fallbackFormat="webp" />
+</section>
+
+<style>
+  .legal { padding-block: clamp(56px, 9vw, 120px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .prose { max-width: 62ch; }
+  .prose :global(h1) { font-size: clamp(2.8rem, 6.5vw, 5.6rem); line-height: 1; letter-spacing: -.03em; margin-bottom: 28px; }
+  .prose :global(h2) { font-size: clamp(1.5rem, 2.4vw, 2rem); margin: 64px 0 16px; }
+  .prose :global(ul) { padding-left: 1.2em; }
+  .prose :global(li) { margin-bottom: .6em; }
+  .prose :global(a) { color: var(--accent); }
+  .prose :global(.note) { color: var(--ink-2); line-height: 1.7; }
+  .legal :global(.legal-photo) { position: sticky; top: 96px; display: block; width: 100%; height: min(78vh, 760px); object-fit: cover; border-radius: var(--radius); }
+  @media (max-width: 960px) {
+    .legal { grid-template-columns: 1fr; }
+    .legal :global(.legal-photo) { display: none; }
+  }
+</style>
