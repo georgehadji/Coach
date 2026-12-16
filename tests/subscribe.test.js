@@ -1,7 +1,9 @@
-// Tests for functions/api/subscribe.js (newsletter signup → Brevo double opt-in).
+// Tests for lib/subscribe.js (newsletter signup → Brevo double opt-in),
+// through the Cloudflare and Vercel wrappers.
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { onRequestPost } from '../functions/api/subscribe.js';
+import { POST } from '../api/subscribe.js';
 
 const env = { BREVO_API_KEY: 'test-key', BREVO_LIST_ID: '3', BREVO_DOI_TEMPLATE_ID: '7' };
 let calls;
@@ -53,6 +55,17 @@ test('honeypot submissions get a fake success and never reach Brevo', async () =
   const res = await post({ email: 'bot@spam.com', consent: 'yes', website: 'http://spam' });
   assert.equal(res.status, 303);
   assert.equal(calls.length, 0);
+});
+
+test('Vercel handler reads Brevo settings from process.env', async () => {
+  Object.assign(process.env, env);
+  const body = new FormData();
+  body.set('email', 'a@b.gr');
+  body.set('consent', 'yes');
+  const res = await POST(new Request('https://coach.gr/api/subscribe', { method: 'POST', body }));
+  assert.equal(res.status, 303);
+  assert.equal(calls[0].init.headers['api-key'], 'test-key');
+  assert.equal(JSON.parse(calls[0].init.body).templateId, 7);
 });
 
 test('Brevo failure returns 502 instead of a fake success', async () => {

@@ -63,7 +63,7 @@
 
 ### 3.1 Newsletter / lead magnet
 1. Ο επισκέπτης συμπληρώνει τη φόρμα του site: όνομα, email, checkbox συγκατάθεσης (μη προεπιλεγμένο).
-2. Η φόρμα στέλνει στο `/api/subscribe` (Cloudflare Pages Function, `functions/api/subscribe.js`). Η function καλεί το Brevo API με **double opt-in**.
+2. Η φόρμα στέλνει στο `/api/subscribe` (`lib/subscribe.js`, ως Vercel Function `api/subscribe.js` ή Cloudflare Pages Function `functions/api/subscribe.js`). Η function καλεί το Brevo API με **double opt-in**.
 3. Ο επισκέπτης βλέπει τη σελίδα `/elegxe-email`. Το Brevo στέλνει email επιβεβαίωσης.
 4. Με το κλικ επιβεβαίωσης μπαίνει στη λίστα και καταλήγει στο `/efxaristo`, με link λήψης του lead magnet.
 5. Ένα automation του Brevo στέλνει σειρά καλωσορίσματος (3–5 emails), με link κράτησης στο τέλος.
