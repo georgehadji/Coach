@@ -2,7 +2,7 @@
 // Build: typst compile --font-path guide/fonts --ignore-system-fonts guide/odigos.typ public/odigos.pdf
 
 // ── tokens (same palette as the site) ──
-#let paper = rgb("#f4f5f3")
+#let paper = rgb("#f3f5f7")
 #let paper2 = rgb("#e7edf4")
 #let ink = rgb("#1c2632")
 #let ink2 = rgb("#4d5b69")

@@ -51,7 +51,7 @@ const ld = page === 'home' && {
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content={lang === 'el' ? 'el_GR' : 'en_GB'} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#f4f5f3" />
+  <meta name="theme-color" content="#f3f5f7" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap.xml" />
   {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
@@ -110,7 +110,7 @@ const ld = page === 'home' && {
 <style is:global>
   :root {
     /* palette taken from the portrait: pale wall, navy blazer, ink */
-    --wall: #f4f5f3;
+    --wall: #f3f5f7;
     --surface: #e7edf4;
     --surface-2: #d5e1ee;
     --ink: #1c2632;
@@ -118,6 +118,7 @@ const ld = page === 'home' && {
     --accent: #244a80;
     --accent-2: #1a3966;
     --line: rgba(28, 38, 50, .14);
+    --field: #77838f; /* form field borders: 3:1 against wall and surface */
     --display: 'Noto Serif Display Variable', Georgia, serif;
     --text: 'Commissioner Variable', system-ui, sans-serif;
     --pad: clamp(20px, 5vw, 72px);
@@ -203,10 +204,10 @@ const ld = page === 'home' && {
   .footer a { color: inherit; }
   .footer-big { display: inline-block; font: 400 clamp(3rem, 9vw, 8rem)/.95 var(--display); letter-spacing: -.035em; text-decoration: none; margin-bottom: clamp(48px, 7vw, 88px); }
   @media (hover: hover) { .footer-big:hover { color: var(--surface-2); } }
-  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; padding-top: 28px; border-top: 1px solid rgba(244, 245, 243, .2); }
+  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; padding-top: 28px; border-top: 1px solid rgba(243, 245, 247, .2); }
   .footer-grid p { margin-bottom: .35em; }
   .footer-name { font: 500 1.4rem/1.2 var(--display); }
-  .footer-small { font-size: .85rem; color: rgba(244, 245, 243, .72); margin: 0 0 .3em; }
+  .footer-small { font-size: .85rem; color: rgba(243, 245, 247, .84); margin: 0 0 .3em; }
   .footer-first { margin-top: 48px; }
   .footer-concept { color: var(--surface-2); }
 
