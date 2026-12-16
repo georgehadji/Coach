@@ -39,7 +39,6 @@ const pkgs = packagesFor(lang);
 
   <figure class="band">
     <Picture src={band} alt={h.bandAlt} widths={[800, 1400, 2000]} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="webp" />
-    <figcaption class="wrap note">{h.bandCaption}</figcaption>
   </figure>
 
   <section class="wrap">
@@ -176,7 +175,6 @@ const pkgs = packagesFor(lang);
   .nl-panel :global(.nl-photo) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; margin-top: 28px; }
   .band { margin: 0 0 clamp(120px, 14vw, 200px); }
   .band :global(img) { display: block; width: 100%; height: clamp(280px, 56vh, 640px); object-fit: cover; object-position: 50% 55%; }
-  .band figcaption { margin-top: 12px; }
   :global(.faq-photo) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); margin-top: clamp(28px, 4vw, 48px); }
   .nl-kicker { font: 400 clamp(1.9rem, 3.2vw, 2.8rem)/1.08 var(--display); letter-spacing: -.02em; margin-bottom: 16px; }
 

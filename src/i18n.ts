@@ -50,7 +50,6 @@ const el = {
     lead: 'Βοηθάω επαγγελματίες που νιώθουν ότι «κόλλησαν» να βρουν κατεύθυνση και να την ακολουθήσουν με σχέδιο.',
     secondary: 'Δες τα προγράμματα',
     bandAlt: 'Η Ακρόπολη πάνω από την Αθήνα στο λυκόφως, με τη θάλασσα στον ορίζοντα.',
-    bandCaption: 'Αθήνα, στο λυκόφως.',
     terraceAlt: 'Ταράτσα με ελιά και καρέκλα, με θέα την Ακρόπολη.',
     plannerAlt: 'Ανοιχτό εβδομαδιαίο ημερολόγιο με λίστες ανά ημέρα, στυλό και ελληνικός καφές.',
     roomAlt: 'Ήσυχο δωμάτιο σε νεοκλασικό: δύο πολυθρόνες απέναντι, δίπλα σε ψηλό παράθυρο.',
@@ -62,8 +61,6 @@ const el = {
     facadeAlt: 'Νεοκλασική πρόσοψη με μπλε παντζούρια και σιδερένιο μπαλκόνι.',
     phoneAlt: 'Κινητό και σημειωματάριο σε γραφείο, στο πρωινό φως.',
     alleyAlt: 'Ήσυχο πέτρινο σοκάκι με σκαλιά, με την Ακρόπολη ψηλά.',
-    aiNote: 'εικόνες δημιουργημένες με τεχνητή νοημοσύνη (ChatGPT).',
-    credits: 'Φωτογραφίες',
     painsTitle: 'Είναι για σένα αν',
     pains: [
       'νιώθεις ότι «κόλλησες» και δεν ξέρεις ποιο είναι το επόμενο βήμα,',
@@ -215,7 +212,6 @@ const en: typeof el = {
     lead: 'I help professionals who feel stuck find a direction and follow it with a plan.',
     secondary: 'See the programs',
     bandAlt: 'The Acropolis above Athens at dusk, with the sea on the horizon.',
-    bandCaption: 'Athens, at dusk.',
     terraceAlt: 'A rooftop terrace with an olive tree and a chair, looking at the Acropolis.',
     plannerAlt: 'An open weekly planner with a list for each day, a pen and a Greek coffee.',
     roomAlt: 'A quiet room in a neoclassical apartment: two armchairs facing each other by a tall window.',
@@ -227,8 +223,6 @@ const en: typeof el = {
     facadeAlt: 'A neoclassical facade with blue shutters and a wrought-iron balcony.',
     phoneAlt: 'A phone and a notebook on a desk in the morning light.',
     alleyAlt: 'A quiet stone alley with steps, the Acropolis high above.',
-    aiNote: 'images generated with AI (ChatGPT).',
-    credits: 'Photos',
     painsTitle: 'This is for you if you',
     pains: [
       'feel stuck and don’t know what the next step is,',
