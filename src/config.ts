@@ -5,7 +5,7 @@ export const site = {
   name: 'Αντώνιος Σακελλάρης',
   role: 'Life & Career Coach',
   // Πορτρέτο στο public/, π.χ. '/images/portrait.jpg'. Κενό = διακοσμητικό placeholder.
-  portrait: '',
+  portrait: '/images/portrait.webp',
   tagline: 'Από το «κόλλησα» στο επόμενο βήμα σου — με σχέδιο και υποστήριξη.',
   email: 'hello@sakellaris-coaching.gr',
   phone: '+30 694 512 3870',
