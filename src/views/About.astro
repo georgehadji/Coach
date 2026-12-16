@@ -58,9 +58,9 @@ const a = t.about;
   .body { font-size: var(--fs-lead); line-height: 1.7; }
   blockquote { margin: 36px 0; font: 400 var(--fs-3)/1.25 var(--display); letter-spacing: -.015em; color: var(--accent); }
   .creds { margin: 0; display: grid; gap: 8px; }
-  .creds div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 18px 24px; background: var(--surface); border-radius: 16px; }
+  .creds div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 18px 24px; background: var(--surface); border-radius: 16px; }
   :global(.side-photo) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); margin-top: clamp(28px, 4vw, 48px); }
-  .values-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .values-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
   .values-panel :global(.side-photo) { margin-top: 0; aspect-ratio: 4 / 5; object-position: 72% 50%; }
   dt { font-weight: 600; }
   dd { margin: 0; color: var(--ink-2); }
@@ -69,8 +69,8 @@ const a = t.about;
   .values h3 { margin-bottom: 8px; }
   .values p { color: var(--ink-2); margin: 0; }
   .nl-wrap { max-width: 860px; }
-  @media (width <= 860px) {
-    .values-panel { grid-template-columns: 1fr; }
-    .creds div { grid-template-columns: 1fr; gap: 4px; }
+  @media (width > 860px) {
+    .values-panel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .creds div { grid-template-columns: 11rem 1fr; gap: 16px; }
   }
 </style>

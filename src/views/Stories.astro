@@ -31,12 +31,11 @@ const s = t.stories;
 <style>
   .quotes { display: grid; gap: clamp(48px, 7vw, 96px); }
   figure { margin: 0; max-width: 30em; font-size: var(--fs-3); }
-  figure:nth-child(even) { justify-self: end; }
   blockquote { margin: 0 0 20px; font: 400 1em/1.22 var(--display); letter-spacing: -.015em; }
   figcaption { font-size: var(--fs-small); color: var(--ink-2); }
   strong { color: var(--ink); font-weight: 600; }
   .cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
-  .cta h2 { max-width: 20ch; }
-  @media (width <= 600px) { .cta h2 { font-size: var(--fs-3); } }
-  @media (width <= 860px) { figure:nth-child(even) { justify-self: start; } }
+  .cta h2 { max-width: 20ch; font-size: var(--fs-3); }
+  @media (width > 600px) { .cta h2 { font-size: var(--fs-2); } }
+  @media (width > 860px) { figure:nth-child(even) { justify-self: end; } }
 </style>

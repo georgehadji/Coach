@@ -12,7 +12,7 @@ const { lang = 'el' } = Astro.props;
 </section>
 
 <style>
-  .legal { padding-block: clamp(56px, 9vw, 120px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .legal { padding-block: clamp(56px, 9vw, 120px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
   .prose { max-width: 62ch; }
   .prose :global(h1) { font-size: var(--fs-1); line-height: 1; letter-spacing: -.03em; margin-bottom: 28px; }
   .prose :global(h2) { font-size: var(--fs-3); margin: 64px 0 16px; }
@@ -20,9 +20,10 @@ const { lang = 'el' } = Astro.props;
   .prose :global(li) { margin-bottom: .6em; }
   .prose :global(a) { color: var(--accent); }
   .prose :global(.note) { color: var(--ink-2); line-height: 1.7; }
-  .legal :global(.legal-photo) { position: sticky; inset-block-start: calc(var(--mast-h) + 28px); display: block; width: 100%; height: min(78svh, 760px); object-fit: cover; border-radius: var(--radius); }
-  @media (width <= 960px) {
-    .legal { grid-template-columns: 1fr; }
-    .legal :global(.legal-photo) { display: none; }
+  .legal :global(.legal-photo) { display: none; }
+  .legal :global(.legal-photo) { position: sticky; inset-block-start: calc(var(--mast-h) + 28px); width: 100%; height: min(78svh, 760px); object-fit: cover; border-radius: var(--radius); }
+  @media (width > 960px) {
+    .legal { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .legal :global(.legal-photo) { display: block; }
   }
 </style>
