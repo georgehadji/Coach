@@ -39,7 +39,7 @@ import { packages } from '../config';
 
 <style>
   .pkg { padding-block: clamp(40px, 5vw, 64px); border-bottom: 1px solid var(--rule); row-gap: 24px; align-items: start; transition: background .5s var(--ease); }
-  .pkg:hover { background: var(--paper-2); }
+  @media (hover: hover) { .pkg:hover { background: var(--paper-2); } }
   .featured { background: var(--paper-2); }
   .pkg-n { grid-column: 1 / 2; }
   .pkg-head { grid-column: 2 / 6; }
