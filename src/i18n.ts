@@ -28,6 +28,8 @@ const el = {
   cta: 'Κλείσε δωρεάν γνωριμία',
   ctaNote: '20 λεπτά online, χωρίς υποχρέωση.',
   portraitAlt: 'Πορτρέτο του Νικόλαου Βλαχάκη',
+  aboutPortraitAlt: 'Ο Νικόλαος Βλαχάκης σε ταράτσα της Αθήνας το απόγευμα, με την Ακρόπολη στο βάθος',
+  bioPortraitAlt: 'Ο Νικόλαος Βλαχάκης σε συνεδρία, ακούει με ένα ανοιχτό σημειωματάριο μπροστά του',
   footer: {
     talk: 'Ας μιλήσουμε.',
     privacy: 'Πολιτική απορρήτου',
@@ -248,6 +250,8 @@ const en: typeof el = {
   cta: 'Book a free intro call',
   ctaNote: '20 minutes online, no commitment.',
   portraitAlt: 'Portrait of Nikolaos Vlachakis',
+  aboutPortraitAlt: 'Nikolaos Vlachakis on an Athens rooftop in the late afternoon, the Acropolis behind him',
+  bioPortraitAlt: 'Nikolaos Vlachakis in a session, listening, an open notebook in front of him',
   footer: {
     talk: 'Let’s talk.',
     privacy: 'Privacy policy',

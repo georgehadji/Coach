@@ -25,7 +25,7 @@ const story = a.story.map((p) => p.split('==').map((text, i) => ({ text, hl: i %
   <header class="hero poster">
     <div class="field">
       <h1><span>{first}</span> <span>{last}</span></h1>
-      <div class="scrap"><Portrait lang={lang} eager sizes="(max-width: 860px) 58vw, 30vw" /></div>
+      <div class="scrap"><Portrait lang={lang} pose="about" eager sizes="(max-width: 860px) 58vw, 30vw" /></div>
     </div>
     <div class="band">
       <p>{a.lead}</p>
@@ -99,7 +99,7 @@ const story = a.story.map((p) => p.split('==').map((text, i) => ({ text, hl: i %
     h1 { font: 400 clamp(4.2rem, 1rem + 11vw, 11.5rem)/.86 var(--display); letter-spacing: -.045em; color: inherit; max-width: 62%; }
     h1 span { display: block; }
     .scrap { position: absolute; z-index: 1; inset-inline-end: var(--edge); inset-block-end: 0; width: min(30vw, 420px); translate: 0 80px; rotate: 5deg; }
-    .scrap :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 25%; border-radius: var(--radius-pill) var(--radius-pill) var(--radius-m) var(--radius-m); }
+    .scrap :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-pill) var(--radius-pill) var(--radius-m) var(--radius-m); }
     .band { background: var(--surface-2); padding: 28px var(--edge); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
     .band p { margin: 0; max-width: 40ch; font-size: var(--fs-lead); line-height: 1.4; }
     @media (width <= 860px) {

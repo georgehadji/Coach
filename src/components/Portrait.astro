@@ -1,14 +1,19 @@
 ---
-// The coach's portrait, served in responsive sizes and modern formats.
+// The coach's photographs, served in responsive sizes and modern formats: the studio portrait (main),
+// on the rooftop (about) and in a session (bio), so the same picture is not repeated across the site.
 import { Picture } from 'astro:assets';
 import portrait from '../assets/portrait.webp';
+import about from '../assets/coach/about.webp';
+import bio from '../assets/coach/bio.webp';
 import { copy, type Lang } from '../i18n';
-interface Props { lang: Lang; sizes: string; eager?: boolean; class?: string }
-const { lang, sizes, eager = false, class: cls } = Astro.props;
+interface Props { lang: Lang; sizes: string; eager?: boolean; class?: string; pose?: 'main' | 'about' | 'bio' }
+const { lang, sizes, eager = false, class: cls, pose = 'main' } = Astro.props;
+const pics = { main: [portrait, copy[lang].portraitAlt], about: [about, copy[lang].aboutPortraitAlt], bio: [bio, copy[lang].bioPortraitAlt] } as const;
+const [src, alt] = pics[pose];
 ---
 <Picture
-  src={portrait}
-  alt={copy[lang].portraitAlt}
+  src={src}
+  alt={alt}
   widths={[480, 800, 1200]}
   sizes={sizes}
   formats={['avif', 'webp']}
