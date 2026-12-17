@@ -224,6 +224,10 @@ const [lead, ...corner] = t.testimonials;
       .stage-1 { width: 62%; margin-inline-start: auto; }
       .stage-2 { width: 78%; }
     }
+    /* tablet: the first, upright photograph is narrower, so it does not fill a whole screen */
+    @media (600px < width <= 860px) {
+      .stage-0 { width: 66%; }
+    }
     @media (width > 860px) {
       .how { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
       .how h2 { grid-column: 7 / 13; grid-row: 1; align-self: start; }

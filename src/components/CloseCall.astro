@@ -24,9 +24,7 @@ const t = copy[lang];
     .close-foot { display: grid; gap: 20px; }
     .close-foot p { margin: 0; font-size: var(--fs-lead); }
     .close-foot .btn { justify-content: center; min-height: 56px; }
-    @media (width > 860px) {
-      .close-in { min-height: 90svh; }
-      .close-foot { grid-template-columns: 1fr auto; align-items: end; }
-    }
+    @media (width > 600px) { .close-foot { grid-template-columns: 1fr auto; align-items: end; } }
+    @media (width > 860px) { .close-in { min-height: 90svh; } }
   }
 </style>

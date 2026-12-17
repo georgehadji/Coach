@@ -107,12 +107,12 @@ const story = a.story.map((p) => p.split('==').map((text, i) => ({ text, hl: i %
       h1 { font-size: 14vw; max-width: none; }
       .scrap { width: 40vw; inset-inline-end: -4vw; translate: 0 30%; }
       .band { padding-block-start: calc(16vw + 20px); }
-      .band .btn { width: 100%; }
     }
     @media (width <= 600px) {
       .field { padding-block-end: 58vw; }
       h1 { font-size: 19vw; }
       .scrap { width: 58vw; inset-inline-end: -6vw; }
+      .band .btn { width: 100%; }
       .band { padding-block-start: calc(24vw + 20px); }
     }
     @media (width > 860px) { .band { padding-inline-end: calc(var(--edge) + min(30vw, 420px) + 32px); } }
