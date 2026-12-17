@@ -140,7 +140,7 @@ const ld = page === 'home' && {
 </html>
 
 <style is:global>
-  @layer reset, base, components;
+  @layer reset, base, components, pages;
   /* pages cross-fade into each other; the bar stays put */
   @media (prefers-reduced-motion: no-preference) {
     @view-transition { navigation: auto; }
@@ -177,7 +177,10 @@ const ld = page === 'home' && {
     --fs-2: clamp(1.75rem, 1.12rem + 2.1vw, 2.7rem);
     --fs-1: clamp(2.25rem, 1.3rem + 5vw, 5.6rem);
     --pad: clamp(20px, 5vw, 72px);
+    /* the inline edge of .wrap's content, for full-bleed sections whose content must line up with it */
+    --edge: max(var(--pad), (100vw - 1320px) / 2 + var(--pad));
     --radius: 22px;
+    --radius-pill: 999px;
     --radius-m: 16px;
     --radius-s: 8px;
     --on-accent: #fff;
@@ -214,12 +217,13 @@ const ld = page === 'home' && {
   .lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink); max-width: 40ch; }
   .note { font-size: var(--fs-small); color: var(--ink-2); }
   .measure { max-width: 62ch; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .panel { background: var(--surface); border-radius: var(--radius); padding: clamp(28px, 5vw, 64px); }
   @media (width > 860px) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .8em 1.5em;
-    background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--accent); color: var(--on-accent); border: 0; border-radius: var(--radius-pill); cursor: pointer;
     font: 600 var(--fs-body)/1.1 var(--text); text-decoration: none; transition: background var(--dur-fast), transform var(--dur) var(--ease), opacity var(--dur-fast);
   }
   .btn-cta { background: var(--ochre); color: var(--ink); }

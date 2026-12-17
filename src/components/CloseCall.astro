@@ -1,0 +1,32 @@
+---
+// The closing call on Stories and Programs: the page inverts to ink-blue, a large title, then the
+// twenty-minute note and the booking button.
+import { copy, routes, type Lang } from '../i18n';
+interface Props { lang: Lang; title: string }
+const { lang, title } = Astro.props;
+const t = copy[lang];
+---
+<section class="close">
+  <div class="wrap close-in">
+    <h2>{title}</h2>
+    <div class="close-foot">
+      <p>{t.ctaNote}</p>
+      <a class="btn btn-cta" href={routes.contact[lang]}>{t.cta}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .close { background: var(--accent-2); color: var(--on-accent); }
+    .close-in { min-height: 80svh; display: grid; align-content: space-between; gap: 48px; padding-block: clamp(64px, 9vw, 120px) 40px; }
+    h2 { font-size: clamp(2rem, .8rem + 6vw, 7rem); line-height: .92; letter-spacing: -.045em; max-width: 16ch; }
+    .close-foot { display: grid; gap: 20px; }
+    .close-foot p { margin: 0; font-size: var(--fs-lead); }
+    .close-foot .btn { justify-content: center; min-height: 56px; }
+    @media (width > 860px) {
+      .close-in { min-height: 90svh; }
+      .close-foot { grid-template-columns: 1fr auto; align-items: end; }
+    }
+  }
+</style>
