@@ -175,7 +175,8 @@ const [user, domain] = site.email.split('@');
     /* the close: the address as display type on ink-blue, phone and the Athens clock in the corners */
     .write { background: var(--accent-2); color: var(--on-accent); margin-block-start: clamp(64px, 9vw, 140px); }
     .write a { color: inherit; }
-    .write-in { min-height: 86svh; display: grid; grid-template-rows: auto 1fr auto; gap: 40px; padding-block: clamp(48px, 7vw, 96px) 40px; }
+    .write-in { display: grid; grid-template-rows: auto 1fr auto; gap: 40px; padding-block: clamp(48px, 7vw, 96px) 40px; }
+    @media (width > 860px) { .write-in { min-height: 86svh; } }
     .write-top { display: flex; justify-content: space-between; align-items: start; gap: 24px; }
     .write-top h2 { font: 400 var(--fs-lead)/1.4 var(--text); max-width: 26ch; }
     .write-top :global(.write-pic) { width: clamp(96px, 16vw, 220px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-m); flex: none; }
