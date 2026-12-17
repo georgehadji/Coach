@@ -71,7 +71,10 @@ const ld = page === 'home' && {
 
   <header class="masthead">
     <div class="wrap mast-row">
-      <a href={routes.home[lang]} class="mast-name">{t.name}</a>
+      <a href={routes.home[lang]} class="brand" aria-label={`${t.name}, ${t.role}`}>
+        <span class="brand-mark" aria-hidden="true">;</span>
+        <span class="brand-text" aria-hidden="true"><span class="brand-name">{t.name}</span><span class="brand-sub">{t.role}</span></span>
+      </a>
       <nav class="mast-nav" aria-label={t.nav.main}>
         {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
       </nav>
@@ -82,6 +85,7 @@ const ld = page === 'home' && {
         <nav id="site-menu" class="menu-panel" popover aria-label={t.nav.main}>
             <a href={routes.home[lang]} aria-current={path === routes.home[lang] ? 'page' : undefined}>{t.nav.home}</a>
             {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+          <a class="menu-lang" href={routes[page][other]} hreflang={other} lang={other}>{t.nav.switchTo}</a>
           <a href={routes.contact[lang]} class="btn btn-cta">{t.cta}</a>
         </nav>
       </div>
@@ -92,24 +96,29 @@ const ld = page === 'home' && {
 
   <footer class="footer">
     <div class="wrap">
-      <a class="footer-big" href={routes.contact[lang]}>{t.footer.talk}</a>
-      <div class="footer-grid">
-        <div>
-          <p class="footer-name">{t.name}</p>
-          <p>{t.role}</p>
-        </div>
+      <a class="footer-ask" href={routes.contact[lang]}>{t.footer.ask}</a>
+      <div class="footer-cols">
         <div>
           <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          <p>{site.phone}</p>
+          <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>
+          <p><a href={`https://wa.me/${site.whatsapp}`}>{t.contact.channels.whatsapp}</a></p>
+          <p>{t.contact.place}</p>
         </div>
+        <nav aria-label={t.footer.pages}>
+          {nav.map(([href, label]) => <p><a href={href}>{label}</a></p>)}
+        </nav>
         <div>
           <p><a href={routes.privacy[lang]}>{t.footer.privacy}</a></p>
           <p><a href={routes.terms[lang]}>{t.footer.terms}</a></p>
+          <p><a href={routes[page][other]} hreflang={other} lang={other}>{t.nav.switchTo}</a></p>
         </div>
       </div>
-      <p class="footer-small footer-first">{t.footer.disclaimer}</p>
-      <p class="footer-small">© {year} {t.name}</p>
-      <p class="footer-small">{lang === 'en' ? 'Design and development' : 'Σχεδιασμός και ανάπτυξη'}: <a href="https://polytonik.co/el/?utm_source=coach&utm_medium=footer&utm_campaign=polytonik&utm_content=site-credit">Polytonik</a></p>
+      <p class="footer-sign" aria-hidden="true">{t.name}</p>
+      <div class="footer-small">
+        <p>{t.footer.disclaimer}</p>
+        <p>© {year} {t.name}, {t.role}</p>
+        <p>{lang === 'en' ? 'Design and development' : 'Σχεδιασμός και ανάπτυξη'}: <a href="https://polytonik.co/el/?utm_source=coach&utm_medium=footer&utm_campaign=polytonik&utm_content=site-credit">Polytonik</a></p>
+      </div>
     </div>
   </footer>
   <script>
@@ -117,6 +126,7 @@ const ld = page === 'home' && {
     document.addEventListener('touchstart', () => {}, { passive: true });
 
     // The parts of each section rise in as they enter; parts that enter together follow one another.
+    // The footer's last lines are left out: at the very bottom of the page they may never cross the trigger line.
     // The class is added here, so without script (or with reduced motion) nothing is hidden.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
@@ -129,7 +139,7 @@ const ld = page === 'home' && {
         }
       }, { rootMargin: '0px 0px -8% 0px' });
       for (const g of document.querySelectorAll('main > :not(.hero), body > footer > *')) {
-        for (const el of [...g.children].flatMap((c) => (c.matches('div, ul, ol, dl') ? [...c.children] : [c]))) {
+        for (const el of [...g.children].flatMap((c) => (c.matches('.footer-small') ? [] : c.matches('div, ul, ol, dl') ? [...c.children] : [c]))) {
           el.classList.add('rise');
           io.observe(el);
         }
@@ -240,7 +250,7 @@ const ld = page === 'home' && {
   /* instant feedback on press */
   .btn:active, .mast-menu:active { transform: scale(.97); transition: transform var(--dur-fast) ease-out; }
   /* every other control answers the touch-down too; no transition, so it lights at once */
-  :is(.link, .lang, .mast-name, .mast-nav a, .menu-panel a:not(.btn), .footer a, .faq summary):active { opacity: .6; }
+  :is(.link, .lang, .brand, .mast-nav a, .menu-panel a:not(.btn), .footer a, .faq summary):active { opacity: .6; }
 
   .skip { position: absolute; inset-block-start: 1rem; inset-inline-start: 1rem; z-index: 200; background: var(--wall); padding: .6rem 1rem; }
   .skip:not(:focus-visible) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; padding: 0; }
@@ -254,7 +264,15 @@ const ld = page === 'home' && {
     @keyframes edge { from { box-shadow: 0 0 0 transparent; } to { box-shadow: 0 10px 24px -18px color-mix(in oklch, var(--ink) 40%, transparent); } }
   }
   .mast-row { display: flex; align-items: center; gap: clamp(8px, 3vw, 24px); min-height: var(--mast-h); }
-  .mast-name { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font: 600 var(--fs-body)/1 var(--text); letter-spacing: -.01em; text-decoration: none; margin-inline-end: auto; }
+  /* the mark is the Greek question mark: the work is asking the right questions */
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; margin-inline-end: auto; }
+  .brand-mark { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 11px; background: var(--accent); color: var(--ochre); font: 400 2.4rem/1 var(--display); padding-block-end: .1em; }
+  .brand-text { display: grid; gap: 3px; white-space: nowrap; }
+  .brand-name { font: 500 var(--fs-lead)/1 var(--display); letter-spacing: -.01em; }
+  .brand-sub { font: 500 .8125rem/1 var(--text); color: var(--ink-2); }
+  /* small phones: the language link moves into the menu, so the bar keeps its margins */
+  @media (width > 360px) { .menu-panel .menu-lang { display: none; } }
+  @media (width <= 360px) { .mast-end .lang { display: none; } .brand-mark { width: 38px; height: 38px; font-size: 2.15rem; } }
   .mast-nav { display: none; gap: clamp(16px, 2.2vw, 32px); font-size: var(--fs-small); }
   .mast-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; border-bottom: 2px solid transparent; }
   .mast-nav a[aria-current='page'] { border-bottom-color: var(--ink); }
@@ -286,13 +304,15 @@ const ld = page === 'home' && {
 
   .footer { background: var(--ink); color: var(--wall); padding-block: clamp(64px, 9vw, 120px) 40px; }
   .footer a { color: inherit; }
-  .footer-big { display: inline-block; font: 400 clamp(3rem, .45rem + 8.5vw, 8rem)/.95 var(--display); letter-spacing: -.035em; text-decoration: none; margin-bottom: clamp(48px, 7vw, 88px); }
-  @media (hover: hover) { .footer-big:hover { color: var(--surface-2); } }
-  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
-  .footer-grid p { margin-bottom: .35em; }
-  .footer-name { font: 600 var(--fs-lead)/1.2 var(--text); }
-  .footer-small { max-width: 62ch; font-size: var(--fs-body); color: color-mix(in oklch, var(--wall) 84%, transparent); margin: 0 0 .3em; }
-  .footer-first { margin-top: 48px; }
+  .footer-ask { display: inline-block; max-width: 14ch; font: 400 var(--fs-2)/1.05 var(--display); letter-spacing: -.02em; text-decoration: none; margin-bottom: clamp(40px, 6vw, 72px); }
+  @media (hover: hover) { .footer-ask:hover { color: var(--ochre); } }
+  .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px 32px; }
+  .footer-cols p { margin: 0 0 .45em; }
+  .footer-cols a { text-decoration-color: color-mix(in oklch, var(--wall) 40%, transparent); text-underline-offset: .2em; }
+  /* the close: the name returns across the full width, with its mark */
+  .footer-sign { display: flex; align-items: baseline; margin: clamp(56px, 9vw, 120px) 0 clamp(28px, 4vw, 48px); white-space: nowrap; font: 400 calc((min(100vw, 1320px) - 2 * var(--pad)) / 8.9)/.9 var(--display); letter-spacing: -.035em; }
+  .footer-small { display: grid; gap: .3em; font-size: var(--fs-small); color: color-mix(in oklch, var(--wall) 80%, transparent); }
+  .footer-small p { margin: 0; max-width: 62ch; }
 
   @media (forced-colors: active) {
     .panel, .menu-panel, .pkg, .creds div, .channels div, .faq details { border: 1px solid CanvasText; }

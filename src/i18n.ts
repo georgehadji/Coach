@@ -32,6 +32,8 @@ const el = {
   bioPortraitAlt: 'Ο Νικόλαος Βλαχάκης σε συνεδρία, ακούει με ένα ανοιχτό σημειωματάριο μπροστά του',
   footer: {
     talk: 'Ας μιλήσουμε.',
+    ask: 'Ποια είναι η δική σου ερώτηση;',
+    pages: 'Σελίδες',
     privacy: 'Πολιτική απορρήτου',
     terms: 'Όροι',
     disclaimer: 'Το coaching δεν αποτελεί ψυχοθεραπεία ούτε ιατρική ή νομική συμβουλή.',
@@ -254,6 +256,8 @@ const en: typeof el = {
   bioPortraitAlt: 'Nikolaos Vlachakis in a session, listening, an open notebook in front of him',
   footer: {
     talk: 'Let’s talk.',
+    ask: 'What is your question?',
+    pages: 'Pages',
     privacy: 'Privacy policy',
     terms: 'Terms',
     disclaimer: 'Coaching is not psychotherapy, nor medical or legal advice.',
