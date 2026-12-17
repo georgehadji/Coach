@@ -63,6 +63,7 @@ const ld = page === 'home' && {
   <meta name="twitter:image:alt" content={ogAlt} />
   <meta name="theme-color" content="#f3f5f7" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap.xml" />
   {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
 </head>
@@ -72,7 +73,7 @@ const ld = page === 'home' && {
   <header class="masthead">
     <div class="wrap mast-row">
       <a href={routes.home[lang]} class="brand" aria-label={`${t.name}, ${t.role}`}>
-        <span class="brand-mark" aria-hidden="true">;</span>
+        <svg class="brand-mark" viewBox="64 6 128 248" aria-hidden="true"><circle cx="128" cy="28" r="18" fill="var(--ochre)"/><path d="M85.5 121.4A44 44 0 1 1 166.1 132C154.1 152.8 128 159 128 180" fill="none" stroke="var(--accent)" stroke-width="26" stroke-linecap="round"/><circle cx="128" cy="216" r="16" fill="var(--ochre)"/><path d="M144 216C144 235 132 246 111 250C121 243 126 237 127.4 231.9Z" fill="var(--ochre)"/></svg>
         <span class="brand-text" aria-hidden="true"><span class="brand-name">{t.name}</span><span class="brand-sub">{t.role}</span></span>
       </a>
       <nav class="mast-nav" aria-label={t.nav.main}>
@@ -264,15 +265,15 @@ const ld = page === 'home' && {
     @keyframes edge { from { box-shadow: 0 0 0 transparent; } to { box-shadow: 0 10px 24px -18px color-mix(in oklch, var(--ink) 40%, transparent); } }
   }
   .mast-row { display: flex; align-items: center; gap: clamp(8px, 3vw, 24px); min-height: var(--mast-h); }
-  /* the mark is the Greek question mark: the work is asking the right questions */
   .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; margin-inline-end: auto; }
-  .brand-mark { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 11px; background: var(--accent); color: var(--ochre); font: 400 2.4rem/1 var(--display); padding-block-end: .1em; }
+  /* the mark: a question mark whose dot is a head, its point the comma of the Greek ; */
+  .brand-mark { flex: none; width: auto; height: 46px; }
   .brand-text { display: grid; gap: 3px; white-space: nowrap; }
   .brand-name { font: 500 var(--fs-lead)/1 var(--display); letter-spacing: -.01em; }
   .brand-sub { font: 500 .8125rem/1 var(--text); color: var(--ink-2); }
   /* small phones: the language link moves into the menu, so the bar keeps its margins */
   @media (width > 360px) { .menu-panel .menu-lang { display: none; } }
-  @media (width <= 360px) { .mast-end .lang { display: none; } .brand-mark { width: 38px; height: 38px; font-size: 2.15rem; } }
+  @media (width <= 360px) { .mast-end .lang { display: none; } .brand-mark { height: 40px; } }
   .mast-nav { display: none; gap: clamp(16px, 2.2vw, 32px); font-size: var(--fs-small); }
   .mast-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; border-bottom: 2px solid transparent; }
   .mast-nav a[aria-current='page'] { border-bottom-color: var(--ink); }

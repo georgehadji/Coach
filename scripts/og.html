@@ -12,18 +12,20 @@
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #f3f5f7; color: #1c2632; }
   .card { display: grid; grid-template-columns: 1fr 470px; height: 630px; }
   .text { padding: 64px 0 60px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+  .mark { display: block; height: 92px; margin-bottom: 30px; }
   h1 { margin: 0; font: 400 112px/.92 Display; letter-spacing: -.035em; }
   .lead { margin: 24px 0 0; font: 400 34px/1.2 Display; letter-spacing: -.01em; color: #1c2632; }
   .foot { display: flex; align-items: center; gap: 20px; font: 600 24px/1 Text; }
   .cta { background: #e1ad57; color: #1c2632; padding: 16px 28px; border-radius: 999px; }
   .url { font-weight: 500; color: #4d5b69; }
-  img { width: 470px; height: 630px; object-fit: cover; object-position: 50% 25%; display: block; }
+  .card > img { width: 470px; height: 630px; object-fit: cover; object-position: 50% 25%; display: block; }
 </style>
 </head>
 <body>
 <div class="card">
   <div class="text">
     <div>
+      <img class="mark" src="../brand/logo/mark.svg" alt="">
       <h1 id="name">Νικόλαος<br>Βλαχάκης</h1>
       <p class="lead" id="lead">Life &amp; career coach στην Αθήνα.</p>
     </div>

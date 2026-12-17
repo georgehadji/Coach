@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#244a80"/><text x="32" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="#e1ad57">;</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>Νικόλαος Βλαχάκης</title><rect width="256" height="256" rx="56" fill="#244a80"/>
+<g transform="translate(128 128) scale(.78) translate(-128 -128)">
+<circle cx="128" cy="28" r="18" fill="#e1ad57"/>
+<path d="M85.5 121.4A44 44 0 1 1 166.1 132C154.1 152.8 128 159 128 180" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+<circle cx="128" cy="216" r="16" fill="#e1ad57"/>
+<path d="M144 216C144 235 132 246 111 250C121 243 126 237 127.4 231.9Z" fill="#e1ad57"/>
+</g>
+</svg>
