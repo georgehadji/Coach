@@ -1,5 +1,5 @@
 // Lead magnet: «5 ερωτήσεις για να ξεκαθαρίσεις τον επόμενο στόχο σου».
-// Build: typst compile --font-path guide/fonts --ignore-system-fonts guide/odigos.typ public/odigos.pdf
+// Build: typst compile --root . --font-path guide/fonts --ignore-system-fonts guide/odigos.typ public/odigos.pdf
 
 // ── tokens (same palette as the site) ──
 #let paper = rgb("#f3f5f7")
@@ -90,7 +90,9 @@
 
 // ═════════ COVER ═════════
 #page(margin: (top: 22mm, bottom: 22mm, x: margin-x), footer: none)[
-  #grid(columns: (1fr, auto), kicker(color: ink)[Νικόλαος Βλαχάκης], kicker[Δωρεάν οδηγός])
+  #grid(columns: (1fr, auto), align: horizon,
+    stack(dir: ltr, spacing: 7pt, image("/brand/logo/mark.svg", height: 20pt), align(horizon, kicker(color: ink)[Νικόλαος Βλαχάκης])),
+    kicker[Δωρεάν οδηγός])
   #v(3pt)
   #rule(w: 0.8pt)
   #v(1fr)
@@ -222,6 +224,7 @@
     v(18mm)
     block(fill: ink, inset: 18pt, width: 100%)[
       #set text(fill: paper)
+      #place(top + right, image("/brand/logo/mark-reverse.svg", height: 40pt))
       #kicker(color: rust-hi)[Το επόμενο βήμα]
       #v(6pt)
       #text(font: serif, size: 24pt, weight: 500, tracking: -0.02em)[Θέλεις να το δούμε #text(style: "italic", weight: 300, fill: rust-hi)[μαζί;]]
