@@ -16,6 +16,8 @@ const canonical = new URL(path, site.url).href;
 const hasAlternate = routes[page].el !== routes[page].en;
 const nav = (['about', 'programs', 'stories', 'contact'] as const).map((k) => [routes[k][lang], t.nav[k]]);
 const year = new Date().getFullYear();
+// Vercel Web Analytics: cookie-free page views. Only on Vercel builds, where /_vercel/insights exists.
+const analytics = Boolean(process.env.VERCEL);
 const ogImage = `${site.url}/${lang === 'en' ? 'og-en' : 'og'}.jpg`;
 const ogAlt = lang === 'en' ? `${site.nameEn}, life & career coach in Athens` : `${site.name}, life & career coach στην Αθήνα`;
 const ld = page === 'home' && {
@@ -65,6 +67,7 @@ const ld = page === 'home' && {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap.xml" />
   {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  {analytics && <script is:inline defer src="/_vercel/insights/script.js"></script>}
 </head>
 <body>
   <a class="skip" href="#main">{t.nav.skip}</a>
